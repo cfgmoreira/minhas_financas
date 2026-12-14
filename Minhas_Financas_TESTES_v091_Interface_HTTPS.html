@@ -1,0 +1,1083 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Minhas Finanças v0.9.1 (sincronização automática protegida) — testes isolados</title><style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#edf3f9;color:#163451}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid #c9d7e6;border-radius:9px;padding:9px 13px;background:#fff;color:#17456f}.primary{background:#1764a7;color:white;border-color:#1764a7}.danger{color:#b53f4b}.layout{display:flex;min-height:100vh}.side{width:215px;flex-shrink:0;background:#123458;color:#d9e8f6;padding:24px 12px}.side h2{color:white;margin:0 12px 28px;font-size:19px}.nav{display:block;width:100%;text-align:left;border:0;background:none;color:#dce8f4;padding:13px;margin:3px 0}.nav.active{background:#24629a;color:white}.main{padding:25px;min-width:0;flex:1;max-width:1500px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.top h1{margin:0}.sub{font-size:12px;color:#72869b}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.toolbar select,.toolbar input{padding:9px;border:1px solid #cddbea;border-radius:9px;background:white}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card,.panel{background:white;border:1px solid #dfe7f0;border-radius:13px;padding:18px;box-shadow:0 2px 9px #224c7010}.card small{display:block;color:#74879b;margin-bottom:9px}.card strong{font-size:clamp(16px,2vw,25px)}.panel{margin-top:15px}.panel h3{margin:0 0 14px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}.green{color:#16836b}.red{color:#bb5061}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:680px;font-size:13px}th,td{padding:12px 8px;border-bottom:1px solid #edf1f6;text-align:left}th{color:#74879b;font-weight:600}.pill{border-radius:20px;padding:4px 8px;background:#e9f1fa;color:#225b8d;font-size:11px}.muted{color:#75889a}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:5px 8px;font-size:12px}.modal{position:fixed;inset:0;background:#102b4799;display:none;align-items:center;justify-content:center;padding:12px;z-index:20}.modal.show{display:flex}.dialog{width:min(700px,100%);max-height:94vh;overflow:auto;background:white;border-radius:17px;padding:22px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.wide{grid-column:1/-1}.field label{font-size:12px;color:#61758a}.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid #cbd9e7;border-radius:9px;background:#fff}.field input[type=checkbox]{width:auto}.formactions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}.hidden{display:none!important}.notice{padding:10px 13px;border-radius:9px;background:#fff5df;color:#805e21;font-size:12px;margin-top:15px}.bar{height:12px;border-radius:8px;background:#e7edf4;overflow:hidden}.bar i{display:block;height:100%;background:#3482bc}.catline{margin:15px 0}.catline div:first-child{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}.mobilebar{display:none}.filebtn{font-size:12px}.check{display:flex;align-items:center;gap:8px}.check input{width:auto!important}@media(max-width:1100px){.side{width:190px}.side h2{font-size:17px}.nav{font-size:12px;text-align:left}.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.layout{display:block}.side{display:none}.main{padding:15px 12px 80px}.cards{gap:8px}.card{padding:12px}.card strong{font-size:17px}.grid2{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.wide{grid-column:auto}.mobilebar{position:fixed;bottom:0;left:0;right:0;background:#123458;display:flex;justify-content:flex-start;gap:8px;overflow-x:auto;white-space:nowrap;padding:7px;z-index:10}.mobilebar button{background:none;color:white;border:0;font-size:12px;padding:9px 8px;flex-shrink:0}.dialog{padding:15px}}
+.category-stack{display:grid;grid-template-columns:1fr;gap:5px}.category-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.category-head h3{margin:0 0 4px}.sub-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #e6edf4;padding:11px 0}.sub-row .actions{flex-wrap:nowrap}.category-stack h4{margin:18px 0 8px}.allocation-row{display:grid;grid-template-columns:1fr 1fr 115px auto;gap:6px;margin-bottom:7px}.allocation-row select,.allocation-row input{min-width:0;padding:8px;border:1px solid #cbd9e7;border-radius:8px}.checklist{max-height:210px;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:10px;background:#f5f8fc;border-radius:10px}.checklist label{font-size:13px}.chart-scroll{overflow-x:auto}.chart-bars{display:flex;gap:12px;align-items:flex-end;min-height:170px;padding:10px 0}.chart-group{min-width:100px;display:flex;flex-direction:column;align-items:center;gap:5px}.chart-group small{font-size:10px;color:#667c90;text-align:center}.chart-pair{height:125px;display:flex;align-items:flex-end;gap:6px}.chart-col{width:24px;border-radius:5px 5px 0 0}.chart-col.inc{background:#16836b}.chart-col.exp{background:#bb5061}.chartlegend{display:flex;gap:18px;font-size:12px;color:#547088}.chartlegend span:first-child{color:#16836b}.chartlegend span:last-child{color:#bb5061}@media(max-width:650px){.allocation-row{grid-template-columns:1fr 1fr}.category-head,.sub-row{align-items:flex-start}.sub-row .actions button{padding:5px;font-size:11px}}@media print{.side,.mobilebar,.toolbar,.top .actions,.notice,button{display:none!important}.main{padding:0}.panel{break-inside:avoid}}
+</style><style>
+/* v0.5.3.2: menu acessível no iPhone em orientação vertical e horizontal */
+.mobile-menu-toggle{display:none}
+.mobile-menu-shade{display:none}
+@media(max-width:850px){
+ .side{display:block;position:fixed;z-index:42;top:0;bottom:0;left:0;width:min(290px,85vw);overflow-y:auto;transform:translateX(-105%);transition:transform .2s ease;box-shadow:4px 0 20px #0002}
+ body.mobile-menu-open .side{transform:translateX(0)}
+ .mobile-menu-shade{position:fixed;inset:0;background:#0b203d99;z-index:41}
+ body.mobile-menu-open .mobile-menu-shade{display:block}
+ .mobile-menu-toggle{display:flex;align-items:center;justify-content:center;gap:7px;position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));right:12px;z-index:35;background:#1764a7;color:#fff;border:1px solid #fff7;border-radius:24px;box-shadow:0 3px 14px #0005;font-weight:700;padding:12px 16px;min-height:48px}
+ .mobilebar{display:flex;right:0;padding-right:92px;padding-bottom:calc(7px + env(safe-area-inset-bottom));min-height:62px}
+ .main{padding-bottom:100px}
+ .mobilebar{scrollbar-width:thin}
+ .mobilebar button{min-height:44px}
+ .side .nav{min-height:44px}
+ .modal .dialog{max-height:calc(100dvh - 24px)}
+}
+@media(min-width:651px) and (max-width:850px){.layout{display:block}.main{padding:18px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.mobilebar{display:flex}.side{display:block}.mobile-menu-toggle{display:flex}}
+@media print{.mobile-menu-toggle,.mobile-menu-shade{display:none!important}}
+</style></head><body><button type="button" class="mobile-menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" onclick="toggleMobileMenu()">☰ Menu</button><div class="mobile-menu-shade" onclick="toggleMobileMenu(false)" aria-hidden="true"></div><div class="layout"><aside class="side"><h2>◈ Minhas Finanças</h2><button class="nav active" data-page="dashboard">▦ Painel</button><button class="nav" data-page="transactions">⇄ Lançamentos</button><button class="nav" data-page="accounts">▤ Contas</button><button class="nav" data-page="cards">▣ Cartões</button><button class="nav" data-page="categories">▥ Categorias</button><button class="nav" data-page="charts">▥ Gráficos e Dashboards</button><button class="nav" data-page="reports">◫ Relatórios</button><button class="nav" data-page="cashflow">◷ Fluxo de Caixa e Projeções</button><button class="nav" data-page="backup">⬇ Backup e Restauração</button></aside><main class="main"><div class="top"><div><h1 id="heading">Visão financeira</h1><div class="sub">Versão 0.9.1 · sincronização protegida · ambiente de testes</div></div><div class="actions"><button onclick="openForm('account')">+ Conta</button><button class="primary" onclick="openForm('transaction')">+ Lançamento</button></div></div><div class="toolbar"><button onclick="downloadBackup()">⬇ Backup completo (JSON)</button><button onclick="document.getElementById('backupFile').click()">⬆ Restaurar backup</button><input id="backupFile" type="file" accept=".json,application/json" style="display:none" onchange="restoreBackup(event)"></div><section class="panel" style="padding:12px;margin-top:12px"><div id="mf90Status" role="status" aria-live="polite">Automática DESATIVADA</div><div class="toolbar" style="margin:8px 0 0"><button id="mf90Toggle" onclick="mf90Toggle()" aria-pressed="false">Ativar sincronização automática (TESTES)</button><button onclick="mf90Export()">Exportar último backup automático</button><button onclick="mf90Release()">Revisar tentativa incerta</button></div><small class="muted">Somente dados fictícios. Ativação por sessão, backups no navegador; exporte cópias externas. Feche versões anteriores.</small><div id="mf091Capabilities" class="sub" style="margin-top:6px"></div></section><div id="page"></div></main></div><nav class="mobilebar"><button data-page="dashboard">Painel</button><button data-page="transactions">Lançamentos</button><button data-page="accounts">Contas</button><button data-page="cards">Cartões</button><button data-page="categories">Categorias</button><button data-page="charts">Gráficos</button><button data-page="reports">Relatórios</button><button data-page="cashflow">Fluxo</button><button data-page="backup">Backup</button></nav><div class="modal" id="modal"><div class="dialog"><div class="top"><h2 id="modalTitle">Novo</h2><button onclick="closeForm()">✕</button></div><form id="form"><div id="fields" class="formgrid"></div><div class="formactions"><button type="button" onclick="closeForm()">Cancelar</button><button class="primary" type="submit">Salvar</button></div></form></div></div>
+<script>
+/* Minhas Finanças — escrita local transacional, sem acesso à rede. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.MinhasFinancasStorageSafe=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
+'use strict';
+function equal(a,b){return a===b;}
+function parse(s){if(typeof s!=='string')throw Error('Dados não encontrados');const v=JSON.parse(s);if(!v||Array.isArray(v)||typeof v!=='object')throw Error('Dados inválidos');for(const k of ['accounts','categories','transactions','cards','audit'])if(!Array.isArray(v[k]))throw Error('Seção ausente: '+k);return v;}
+function apply(storage,key,expectedRaw,proposedRaw){
+ const journalKey=key+'__sync_journal';
+ if(storage.getItem(journalKey)!==null)throw Error('Existe recuperação pendente; escrita bloqueada');
+ parse(expectedRaw);parse(proposedRaw);
+ if(!equal(storage.getItem(key),expectedRaw))throw Error('Dados locais foram modificados; atualização bloqueada');
+ const journal=JSON.stringify({schema:1,key,previous:expectedRaw,proposed:proposedRaw,phase:'prepared'});
+ storage.setItem(journalKey,journal);
+ try{
+  if(storage.getItem(key)!==expectedRaw)throw Error('Alteração concorrente detectada');
+  storage.setItem(key,proposedRaw);
+  if(storage.getItem(key)!==proposedRaw)throw Error('Falha na confirmação da escrita');
+  storage.removeItem(journalKey);
+  return {ok:true};
+ }catch(error){
+  try{if(storage.getItem(key)===proposedRaw)storage.setItem(key,expectedRaw);if(storage.getItem(key)===expectedRaw)storage.removeItem(journalKey);}catch(_){/* preserva journal para recuperação */}
+  throw error;
+ }
+}
+function recover(storage,key){
+ const jk=key+'__sync_journal',raw=storage.getItem(jk);if(raw===null)return {status:'clean'};
+ const j=JSON.parse(raw);if(j.schema!==1||j.key!==key)throw Error('Journal inválido');parse(j.previous);parse(j.proposed);
+ const current=storage.getItem(key);
+ if(current===j.previous){storage.removeItem(jk);return {status:'already_original'};}
+ if(current===j.proposed){storage.setItem(key,j.previous);if(storage.getItem(key)!==j.previous)throw Error('Recuperação não confirmada');storage.removeItem(jk);return {status:'rolled_back'};}
+ throw Error('Estado desconhecido; preservar journal e não sobrescrever dados');
+}
+return {apply,recover,parse};
+});
+
+</script>
+<script>
+const KEY='minhas_financas_TESTES_ISOLADOS_v072';try{MinhasFinancasStorageSafe.recover(localStorage,KEY)}catch(e){alert('Recuperação de dados pendente: '+e.message+' Não faça lançamentos antes de verificar o backup.');throw e;} const PRIOR_KEY='minhas_financas_v05';const OLD_KEY='minhas_financas_v04';const uid=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random());const today=()=>new Date().toISOString().slice(0,10);const money=n=>(n/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const initial=()=>({accounts:[{id:uid(),name:'Conta principal',kind:'Corrente',included:true,opening:0}],cards:[],categories:['Moradia','Alimentação','Transporte','Saúde','Educação','Lazer','Impostos','Investimentos','Outros'],transactions:[],audit:[]});let db;try{db=JSON.parse(localStorage.getItem(KEY))||initial()}catch(e){db=initial()}let mfInitPlan=null, mfInitResult="Nenhuma inicialização executada nesta sessão.";let page='dashboard',editId=null,formType=null;let mfLastCloudInspection=null;
+const standardSub={Moradia:['Aluguel','Condomínio','Energia','Água','Internet','Manutenção'],Alimentação:['Supermercado','Restaurantes','Delivery'],Transporte:['Combustível','Manutenção','Aplicativos'],Saúde:['Consultas','Medicamentos','Exames'],Educação:['Cursos','Mensalidades'],Lazer:['Viagens','Entretenimento'],Impostos:['IPTU','IPVA','Taxas'],Investimentos:['Aportes','Taxas'],Outros:['Diversos']};
+function upgradeCategories(){if(!Array.isArray(db.categories))db.categories=[];db.categories=db.categories.map(c=>typeof c==='string'?{id:uid(),name:c,kind:'expense',active:true,subs:(standardSub[c]||[]).map(n=>({id:uid(),name:n,active:true}))}:({...c,active:c.active!==false,subs:Array.isArray(c.subs)?c.subs:[]}));if(!db.categories.some(c=>c.kind==='income'))for(const name of ['Salário','Aluguel recebido','Reembolso','Rendimentos','Outras receitas'])db.categories.push({id:uid(),name,kind:'income',active:true,subs:[]});}
+upgradeCategories();db.accounts.forEach(a=>{if(a.active===undefined)a.active=true});let lastPersistedRaw=localStorage.getItem(KEY);
+const save=()=>{
+ const proposedRaw=JSON.stringify(db);
+ if(lastPersistedRaw===proposedRaw)return;
+ if(lastPersistedRaw===null){
+  if(localStorage.getItem(KEY)!==null)throw Error('Dados alterados em outra aba. Atualize a página antes de gravar.');
+  localStorage.setItem(KEY,proposedRaw);
+ }else{
+  MinhasFinancasStorageSafe.apply(localStorage,KEY,lastPersistedRaw,proposedRaw);
+ }
+ lastPersistedRaw=proposedRaw;
+};
+if(!localStorage.getItem(KEY))save();const accountName=id=>db.accounts.find(a=>a.id===id)?.name||'—';const cardName=id=>db.cards.find(a=>a.id===id)?.name||'—';const sel=(name,opts,value='',attr='')=>`<select name="${name}" ${attr}>${opts.map(o=>`<option value="${esc(o[0])}" ${String(o[0])===String(value)?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`;const field=(name,label,html,wide=false)=>`<div class="field ${wide?'wide':''}"><label>${label}</label>${html}</div>`;const input=(name,type='text',value='',attrs='')=>`<input name="${name}" type="${type}" value="${esc(value)}" ${attrs}>`;const accOpts=()=>db.accounts.filter(a=>a.active!==false).map(a=>[a.id,a.name]);const cardOpts=()=>[['','Nenhum cartão'],...db.cards.map(c=>[c.id,c.name])];const accountSet=()=>new Set(db.accounts.filter(a=>a.included&&a.active!==false).map(a=>a.id));const cents=x=>{let s=String(x||'').trim().replace(/\s/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const n=Number(s);if(!Number.isFinite(n)||n<0)throw Error('Valor inválido');return Math.round(n*100)};const dateAdd=(s,n)=>{let [y,m,d]=s.split('-').map(Number),a=new Date(Date.UTC(y,m-1+n,1)),last=new Date(Date.UTC(a.getUTCFullYear(),a.getUTCMonth()+1,0)).getUTCDate();return `${a.getUTCFullYear()}-${String(a.getUTCMonth()+1).padStart(2,'0')}-${String(Math.min(d,last)).padStart(2,'0')}`};const suggestedDue=(date,card)=>{for(let i=0;i<24;i++){let d=dateAdd(date.slice(0,7)+'-01',i),[y,m]=d.split('-').map(Number),max=new Date(Date.UTC(y,m,0)).getUTCDate(),due=`${y}-${String(m).padStart(2,'0')}-${String(Math.min(card.dueDay,max)).padStart(2,'0')}`,close=new Date(due+'T12:00:00Z');close.setUTCDate(close.getUTCDate()-card.daysBefore);if(new Date(date+'T12:00:00Z')<close)return due}return date};const recorded=t=>['confirmed','presumed','reconciled'].includes(t.status);const eligible=t=>t.status!=='cancelled'&&recorded(t);function balances(){let b=Object.fromEntries(db.accounts.map(a=>[a.id,a.opening]));for(const t of db.transactions.filter(eligible)){if(t.kind==='transfer'){if(b[t.accountID]!==undefined)b[t.accountID]-=t.amount;if(b[t.destinationID]!==undefined)b[t.destinationID]+=t.amount}else if(t.accountID&&b[t.accountID]!==undefined)b[t.accountID]+=t.kind==='income'?t.amount:-t.amount}return b}function render(){document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('heading').textContent=({dashboard:'Visão financeira',transactions:'Lançamentos',accounts:'Contas financeiras',cards:'Cartões de crédito',categories:'Categorias e subcategorias',charts:'Gráficos e Dashboards',reports:'Relatórios e filtros',cashflow:'Fluxo de Caixa e Projeções',backup:'Backup e Restauração'})[page];const p=document.getElementById('page');if(page==='dashboard'){let b=balances(),included=accountSet(),sum=Object.entries(b).filter(([id])=>included.has(id)).reduce((a,[,v])=>a+v,0),total=Object.entries(b).filter(([id])=>db.accounts.find(a=>a.id===id)?.active!==false).reduce((a,[,v])=>a+v,0),inc=db.transactions.filter(t=>eligible(t)&&t.kind==='income'&&included.has(t.accountID)).reduce((a,t)=>a+t.amount,0),out=db.transactions.filter(t=>eligible(t)&&t.kind==='expense'&&included.has(t.accountID)).reduce((a,t)=>a+t.amount,0),pending=db.transactions.filter(t=>t.status==='pending').length;p.innerHTML=`<div class="toolbar"><button onclick="openForm('transaction','transfer')">⇄ Transferir</button><button onclick="processAutomatic()">Processar vencimentos automáticos</button></div><div class="cards"><div class="card"><small>Saldo consolidado</small><strong>${money(sum)}</strong></div><div class="card"><small>Patrimônio em contas</small><strong>${money(total)}</strong></div><div class="card"><small>Receitas efetivadas</small><strong class="green">${money(inc)}</strong></div><div class="card"><small>Despesas efetivadas</small><strong class="red">${money(out)}</strong></div></div><div class="grid2"><section class="panel"><h3>Últimos lançamentos</h3>${table(db.transactions.slice().sort((a,b)=>b.operationDate.localeCompare(a.operationDate)).slice(0,8))}</section><section class="panel"><h3>Despesas por categoria</h3>${categoryChart()}<p class="muted">${pending} lançamento(s) pendente(s) · ${db.transactions.filter(t=>t.status==='presumed').length} presumido(s)</p></section></div>`}else if(page==='transactions'){p.innerHTML=`<div class="toolbar"><input id="q" placeholder="Buscar descrição ou favorecido" oninput="drawTransactions()"><select id="kindFilter" onchange="drawTransactions()"><option value="">Todos os tipos</option><option value="expense">Despesas</option><option value="income">Receitas</option><option value="transfer">Transferências</option></select><select id="accFilter" onchange="drawTransactions()"><option value="">Todas as contas</option>${accOpts().map(([id,n])=>`<option value="${id}">${esc(n)}</option>`).join('')}</select><input type="date" id="startFilter" onchange="drawTransactions()"><input type="date" id="endFilter" onchange="drawTransactions()"><button onclick="exportCSV()">Exportar CSV</button></div><div id="results"></div>`;drawTransactions()}else if(page==='accounts'){let b=balances();p.innerHTML=`${mfOperationalStatusHTML()}<div class="toolbar"><button class="primary" onclick="openForm('account')">+ Criar conta</button></div><section class="panel"><div class="tablewrap"><table><thead><tr><th>Conta</th><th>Tipo</th><th>Saldo registrado</th><th>Consolidado</th><th>Ação</th></tr></thead><tbody>${db.accounts.map(a=>`<tr><td>${esc(a.name)}</td><td>${esc(a.kind)} ${a.active===false?'(Desativada)':''}</td><td>${money(b[a.id]||0)}</td><td><input type="checkbox" ${a.included?'checked':''} onchange="toggleAccount('${a.id}',this.checked)"></td><td><button onclick="openForm('account',null,'${a.id}')">Editar</button> <button onclick="toggleAccountActive('${a.id}')">${a.active===false?'Reativar':'Desativar'}</button> <button onclick="deleteAccount('${a.id}')">Excluir</button></td></tr>`).join('')}</tbody></table></div></section>`}else if(page==='cards'){p.innerHTML=`<div class="toolbar"><button class="primary" onclick="openForm('card')">+ Cadastrar cartão</button></div><section class="panel"><div class="tablewrap"><table><thead><tr><th>Cartão</th><th>Vencimento</th><th>Fechamento antes do vencimento</th><th>Ação</th></tr></thead><tbody>${db.cards.map(c=>`<tr><td>${esc(c.name)}</td><td>Dia ${c.dueDay}</td><td>${c.daysBefore} dias</td><td><button onclick="openForm('card',null,'${c.id}')">Editar</button></td></tr>`).join('')}</tbody></table></div></section>`}else if(page==='categories'){p.innerHTML=renderCategories()}else if(page==='charts'){p.innerHTML=renderAnalysisControls('charts');drawActiveAnalysis()}else if(page==='cashflow'){p.innerHTML=renderAnalysisControls('cashflow');drawActiveAnalysis()}else if(page==='backup'){p.innerHTML=`${mfOperationalStatusHTML()}<section class="panel"><h3>Backup e Restauração</h3><p>Salve uma cópia dos seus dados em arquivo JSON antes de atualizar ou restaurar o aplicativo.</p><div class="toolbar"><button class="primary" onclick="downloadBackup()">⬇ Baixar backup JSON</button><button onclick="checkLocalIntegrity()">🔎 Verificar integridade local</button><button onclick="downloadIntegrityReport()">⬇ Relatório técnico</button><button onclick="openCloudPanel()">☁ Conferir nuvem (somente leitura)</button><button onclick="document.getElementById('backupFile').click()">⬆ Restaurar arquivo JSON</button></div><section class="panel" id="mfCloudPanel" hidden style="margin-top:16px"><h3>Supabase — diagnóstico e operações de testes</h3><p>Os comandos identificados como somente leitura não enviam nem substituem dados. Os comandos de envio, recebimento e conciliação são protegidos. As credenciais ficam apenas na memória desta página; a chave deve ser do tipo <code>sb_publishable_</code>.</p><div class="toolbar"><label>URL do projeto <input id="mfCloudUrl" type="url" value="https://mjmjzifmenznsfsqljep.supabase.co" style="min-width:290px"></label><label>Publishable key <input id="mfCloudKey" type="password" autocomplete="off" placeholder="sb_publishable_..."></label></div><div class="toolbar"><label>E-mail <input id="mfCloudEmail" type="email" autocomplete="username"></label><label>Senha <input id="mfCloudPassword" type="password" autocomplete="current-password"></label><button onclick="mfCloudLogin()">Entrar no Supabase</button><button onclick="mfCloudLogout()">Sair</button></div><div class="toolbar"><button id="mfCloudCompare" onclick="mfCloudCompareData()" disabled>Conferir dados locais e nuvem</button><button id="mfCloudPrepare" onclick="mfCloudPrepareMerge()" disabled>Preparar conciliação de auditoria</button><button id="mfCloudExport" onclick="mfCloudExportMerge()" disabled>Baixar proposta e backup</button><button id="mfCloudApply" onclick="mfCloudApplyMerge()" disabled>Aplicar somente auditoria local (após backup)</button></div><div class="toolbar"><button id="mfSyncAssistant" onclick="mfSyncAssistant()">Assistente de sincronização (conferência única)</button><button id="mfSyncInitialize" onclick="mfSyncInitializeFromCloud()" disabled>Preparar inicialização de testes</button><button id="mfInitDownload" onclick="mfInitDownloadBackup()" disabled>Salvar backup de inicialização</button><button id="mfInitApply" onclick="mfSyncInitializeFromCloud(true)" disabled>Confirmar e importar base de testes</button><button id="mfSyncAnchor" onclick="mfSyncAnchor()" disabled>1. Registrar base de sincronização (sem enviar)</button><button id="mfSyncPreflight" onclick="mfSyncPreflight()" disabled>Verificar RPC e permissões (somente leitura)</button><button id="mfSyncDecision" onclick="mfSyncDecision()" disabled>Diagnóstico único de sincronização (sem gravação)</button><button id="mfSyncPushBackup" onclick="mfSyncPushBackup()" disabled>Baixar backup para envio (TESTES)</button><button id="mfSyncPush" onclick="mfSyncPush(false)" disabled>2. Enviar alterações com revisão protegida (TESTES)</button><button onclick="mfSyncPush(true)">TESTE CONTROLADO — Enviar e descartar confirmação RPC</button><button id="mfSyncPullPreview" onclick="mfSyncPullPreview()" disabled>3. Conferir recebimento da nuvem (sem gravação)</button><button id="mfSyncPullExport" onclick="mfSyncPullExport()" disabled>4. Exportar proposta de recebimento</button><button id="mfSyncPullApply" onclick="mfSyncPullApply()" disabled>5. Aplicar recebimento protegido (TESTES)</button> <button onclick="mfConflictPreview()">6. Analisar conciliação (somente leitura)</button> <button onclick="mfConflictExport()">7. Exportar análise de conflito</button> <button onclick="mfConflictApply()">8. Resolver conflito local (TESTES)</button></div><div id="mfAutoStatus" role="status" aria-live="polite" style="padding:10px;border:1px solid #dfe7f0;border-radius:8px;margin:8px 0">Monitor de alterações: aguardando conferência.</div><pre id="mfInitResult" style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(mfInitResult)}</pre><pre id="mfCloudOutput" style="white-space:pre-wrap;overflow-wrap:anywhere">Aguardando conferência. Operações dependem de autenticação e das proteções de sincronização.</pre><p class="notice">A tabela finance_snapshots_test é apenas de testes. Sincronização automática opcional, desativada por padrão; acompanhe o indicador permanente. Armazenamento local de testes ISOLADO da produção. Consulta remota filtrada por usuário e projeto fixado durante o login. Sem referência válida, nenhuma transferência automática é autorizada. Não cadastre dados financeiros reais nesta prévia.</p></section><pre id="integrityResult" style="white-space:pre-wrap;overflow-wrap:anywhere">Verificação ainda não executada.</pre><div class="notice">A restauração substitui os dados atuais armazenados neste navegador. Faça um backup antes de restaurar. A sincronização automática é opcional e exclusiva da tabela de testes.</div></section>`}else{p.innerHTML=renderAnalysisControls('reports');drawActiveAnalysis()}}
+function categoryChart(){let rows={};for(let t of db.transactions.filter(t=>eligible(t)&&t.kind==='expense'))rows[t.category||'Outros']=(rows[t.category||'Outros']||0)+t.amount;let max=Math.max(1,...Object.values(rows));return Object.entries(rows).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="catline"><div><span>${esc(k)}</span><b>${money(v)}</b></div><div class="bar"><i style="width:${100*v/max}%"></i></div></div>`).join('')||'<p class="muted">Sem despesas efetivadas.</p>'}
+function table(items){return `<div class="tablewrap"><table><thead><tr><th>Operação</th><th>Vencimento</th><th>Valor</th><th>Conta</th><th>Situação</th><th>Ações</th></tr></thead><tbody>${items.map(t=>`<tr><td><b>${esc(t.description)}</b><div class="sub">${esc(t.counterparty||t.kind)} ${t.installment?`· ${t.installment}/${t.installmentCount}`:''}</div></td><td>${esc(t.dueDate)}</td><td class="${t.kind==='income'?'green':t.kind==='expense'?'red':''}">${money(t.amount)}</td><td>${esc(accountName(t.accountID))}</td><td><span class="pill">${{pending:'Pendente',presumed:'Automático presumido',confirmed:'Efetivado',reconciled:'Conciliado',cancelled:'Cancelado'}[t.status]}</span></td><td><div class="actions"><button onclick="openForm('transaction',null,'${t.id}')">Editar</button><button onclick="deleteTransaction('${t.id}')">Excluir</button>${t.status==='pending'?`<button onclick="changeStatus('${t.id}','confirmed')">Efetivar</button>`:''}${t.status==='confirmed'||t.status==='presumed'?`<button onclick="changeStatus('${t.id}','reconciled')">Conciliar</button>`:''}</div></td></tr>`).join('')}</tbody></table></div>`}
+function filtered(report=false){let q=report?'':(document.getElementById('q')?.value||'').toLowerCase(),kind=document.getElementById(report?'repKind':'kindFilter')?.value||'',acc=document.getElementById(report?'repAccount':'accFilter')?.value||'',cat=report?document.getElementById('repCategory')?.value||'':'',start=document.getElementById(report?'repStart':'startFilter')?.value||'',end=document.getElementById(report?'repEnd':'endFilter')?.value||'',included=accountSet();return db.transactions.filter(t=>(!q||(t.description+' '+t.counterparty).toLowerCase().includes(q))&&(!kind||t.kind===kind)&&(!cat||t.category===cat)&&(!start||t.operationDate>=start)&&(!end||t.operationDate<=end)&&(acc==='included'?included.has(t.accountID):!acc||acc==='all'||t.accountID===acc||t.destinationID===acc))}function drawTransactions(){document.getElementById('results').innerHTML=table(filtered())}function renderAnalysisControls(mode){let todayValue=today();return `<section class="panel"><h3>${mode==='reports'?'Relatórios personalizados':mode==='cashflow'?'Fluxo de Caixa e Projeções':'Gráficos e Dashboards'}</h3><p class="muted">${mode==='reports'?'Filtre lançamentos e exporte o detalhamento.':mode==='cashflow'?'Consulte vencidos, a vencer e saldo projetado, incluindo recorrências.':'Compare receitas, despesas e comprometimento financeiro com gráficos.'}</p><div class="formgrid">${field('repStart','De',input('repStart','date',todayValue.slice(0,7)+'-01','onchange="drawActiveAnalysis()"'))}${field('repEnd','Até',input('repEnd','date',dateAdd(todayValue,6),'onchange="drawActiveAnalysis()"'))}${field('repKind','Operações',sel('repKind',[['','Receitas e despesas'],['expense','Despesas'],['income','Receitas']],'','onchange="drawActiveAnalysis()"'))}${field('repStatus','Situação',sel('repStatus',[['all','Todas'],['overdue','Vencidas'],['upcoming','A vencer'],['settled','Liquidadas'],['pending','Pendentes']],'all','onchange="drawActiveAnalysis()"'))}${field('repNature','Natureza',sel('repNature',[['','Todas'],['fixed','Fixa'],['variable','Variável']],'','onchange="drawActiveAnalysis()"'))}${field('repView','Gráfico',sel('repView',[['monthly','Por mês'],['cumulative','Acumulado'],['total','Total do período']],'monthly','onchange="drawActiveAnalysis()"'))}</div><div class="grid2"><div><h4>Contas</h4><div class="checklist"><label><input type="checkbox" id="allAcc" checked onchange="toggleChecks('report-account',this.checked)"> Marcar/desmarcar todas</label>${db.accounts.map(a=>`<label><input class="report-account" type="checkbox" value="${esc(a.id)}" checked onchange="drawActiveAnalysis()"> ${esc(a.name)}</label>`).join('')}</div></div><div><h4>Categorias</h4><div class="checklist"><label><input type="checkbox" checked onchange="toggleChecks('report-category',this.checked)"> Marcar/desmarcar todas</label>${db.categories.map(c=>`<label><input class="report-category" type="checkbox" value="${esc(c.id)}" checked onchange="drawActiveAnalysis()"> ${esc(c.name)}</label>`).join('')}</div></div></div><div class="toolbar"><label class="check"><input id="repRecurring" type="checkbox" checked onchange="drawActiveAnalysis()"> Projetar recorrências sem término</label><button onclick="window.print()">Imprimir / salvar PDF</button><button onclick="exportFlowCSV()">Exportar CSV</button></div></section><div id="reportResults"></div>`}
+function toggleChecks(cls,checked){document.querySelectorAll('.'+cls).forEach(x=>x.checked=checked);drawActiveAnalysis()}
+function reportRows(){let start=document.getElementById('repStart').value,end=document.getElementById('repEnd').value;if(!start||!end||start>end)return [];let accounts=new Set([...document.querySelectorAll('.report-account:checked')].map(x=>x.value)),cats=new Set([...document.querySelectorAll('.report-category:checked')].map(x=>x.value)),names=new Set(db.categories.filter(c=>cats.has(c.id)).map(c=>c.name)),kind=document.getElementById('repKind').value,nature=document.getElementById('repNature').value,status=document.getElementById('repStatus').value,rec=document.getElementById('repRecurring').checked;let rows=[];function add(t,projected=false){if(t.kind==='transfer'||t.status==='cancelled'||!accounts.has(t.accountID)||(kind&&t.kind!==kind)||(nature&&(t.nature||'variable')!==nature))return;let parts=t.allocations?.length?t.allocations:[{category:t.category,subcategory:t.subcategory,amount:t.amount}],amount=parts.filter(a=>names.has(a.category)).reduce((s,a)=>s+a.amount,0);if(!amount)return;let date=t.dueDate,settled=recorded(t)&&!projected,overdue=!settled&&date<today(),upcoming=!settled&&date>=today();if(status==='overdue'&&!overdue||status==='upcoming'&&!upcoming||status==='settled'&&!settled||status==='pending'&&settled)return;rows.push({...t,amount,projected,reportStatus:settled?'Liquidada':overdue?'Vencida':'A vencer'})}for(let t of db.transactions){if(t.dueDate>=start&&t.dueDate<=end)add(t);if(rec&&t.schedule==='recurring'&&t.kind!=='transfer'&&t.status!=='cancelled'){let months={monthly:1,bimonthly:2,quarterly:3,semiannual:6,annual:12}[t.frequency]||1;for(let i=1;i<=600;i++){let date=dateAdd(t.dueDate,i*months);if(date>end)break;if(date<start)continue;if(db.transactions.some(x=>x.id!==t.id&&x.seriesID===t.seriesID&&x.dueDate===date))continue;add({...t,dueDate:date,status:'pending'},true)}}}return rows.sort((a,b)=>a.dueDate.localeCompare(b.dueDate))}
+function flowGraph(rows){let view=document.getElementById('repView').value,buckets={};for(let t of rows){let k=view==='total'?'Período':t.dueDate.slice(0,7);if(!buckets[k])buckets[k]={income:0,expense:0};buckets[k][t.kind]+=t.amount}let keys=Object.keys(buckets).sort(),accI=0,accE=0;let points=keys.map(k=>{let r=buckets[k];accI+=r.income;accE+=r.expense;return {k,i:view==='cumulative'?accI:r.income,e:view==='cumulative'?accE:r.expense}});let max=Math.max(1,...points.flatMap(x=>[x.i,x.e]));return `<div class="chartlegend"><span>■ Receitas</span><span>■ Despesas</span></div><div class="chart-scroll"><div class="chart-bars">${points.map(x=>`<div class="chart-group"><div class="chart-pair"><div class="chart-col inc" style="height:${Math.max(2,120*x.i/max)}px" title="Receitas ${money(x.i)}"></div><div class="chart-col exp" style="height:${Math.max(2,120*x.e/max)}px" title="Despesas ${money(x.e)}"></div></div><small>${esc(x.k)}</small><small>${money(x.i)} / ${money(x.e)}</small></div>`).join('')}</div></div>`}
+function drawActiveAnalysis(){if(page==='cashflow')drawCashflow();else if(page==='charts')drawCharts();else drawReport()}
+function summaryRows(rows){let income=rows.filter(t=>t.kind==='income').reduce((s,t)=>s+t.amount,0),expense=rows.filter(t=>t.kind==='expense').reduce((s,t)=>s+t.amount,0);return {income,expense}}
+function analysisCards(rows){let {income,expense}=summaryRows(rows);return `<div class="cards"><div class="card"><small>Entradas</small><strong class="green">${money(income)}</strong></div><div class="card"><small>Saídas</small><strong class="red">${money(expense)}</strong></div><div class="card"><small>Resultado líquido</small><strong>${money(income-expense)}</strong></div><div class="card"><small>Ocorrências</small><strong>${rows.length}</strong></div></div>`}
+function drawCashflow(){let el=document.getElementById('reportResults');if(!el)return;let rows=reportRows().sort((a,b)=>a.dueDate.localeCompare(b.dueDate));let {income,expense}=summaryRows(rows),overdue=rows.filter(t=>t.reportStatus==='Vencida'||t.reportStatus==='Vencido'),future=rows.filter(t=>t.reportStatus==='A vencer');let accs=new Set([...document.querySelectorAll('.report-account:checked')].map(x=>x.value));let b=balances();let opening=[...accs].reduce((s,id)=>s+(b[id]||0),0);let projected=rows.filter(t=>t.status==='pending'||t.projected);let delta=projected.reduce((s,t)=>s+(t.kind==='income'?t.amount:-t.amount),0);el.innerHTML=analysisCards(rows)+`<section class="panel"><h3>Compromissos por vencimento</h3><div class="cards"><div class="card"><small>Vencidos não liquidados</small><strong class="red">${money(overdue.reduce((s,t)=>s+t.amount,0))}</strong></div><div class="card"><small>A vencer</small><strong>${money(future.reduce((s,t)=>s+t.amount,0))}</strong></div><div class="card"><small>Saldo registrado nas contas selecionadas (hoje)</small><strong>${money(opening)}</strong></div><div class="card"><small>Saldo estimado após pendências selecionadas</small><strong>${money(opening+delta)}</strong></div></div><p class="muted">Estimativa baseada nos saldos atuais e ocorrências pendentes/projetadas selecionadas. Não equivale a saldo bancário conciliado nem a uma reconstrução do saldo na data inicial.</p></section><section class="panel"><h3>Entradas e saídas previstas</h3>${flowGraph(rows)}</section><section class="panel"><h3>Agenda cronológica de vencimentos</h3><div class="tablewrap"><table><thead><tr><th>Vencimento</th><th>Descrição</th><th>Tipo</th><th>Situação</th><th>Valor</th></tr></thead><tbody>${rows.map(t=>`<tr><td>${esc(t.dueDate)}</td><td>${esc(t.description)}${t.projected?' · Projeção':''}</td><td>${t.kind==='income'?'Receita':'Despesa'}</td><td>${esc(t.reportStatus||'—')}</td><td>${money(t.amount)}</td></tr>`).join('')||'<tr><td colspan="5">Nenhum compromisso no período.</td></tr>'}</tbody></table></div></section>`}
+function drawCharts(){let el=document.getElementById('reportResults');if(!el)return;let rows=reportRows(),{income,expense}=summaryRows(rows);let groups={};for(let t of rows.filter(t=>t.kind==='expense')){let parts=t.allocations?.length?t.allocations:[{category:t.category,amount:t.amount}];let total=parts.reduce((s,a)=>s+(+a.amount||0),0)||1;for(let a of parts)groups[a.category||'Sem categoria']=(groups[a.category||'Sem categoria']||0)+Math.round(t.amount*(+a.amount||0)/total)}let ordered=Object.entries(groups).sort((a,b)=>b[1]-a[1]),max=Math.max(1,...ordered.map(x=>x[1]));el.innerHTML=analysisCards(rows)+`<section class="panel"><h3>Receitas x despesas — ${document.getElementById('repView').selectedOptions[0].textContent}</h3>${flowGraph(rows)}</section><section class="panel"><h3>Ranking das despesas por categoria</h3>${ordered.map(([name,v])=>`<div class="catline"><div><span>${esc(name)}</span><b>${money(v)} · ${expense?(100*v/expense).toFixed(1):'0'}% das despesas · ${income?(100*v/income).toFixed(1):'—'}% das receitas</b></div><div class="bar"><i style="width:${100*v/max}%"></i></div></div>`).join('')||'<p class="muted">Sem despesas para exibir.</p>'}</section><section class="panel"><h3>Despesas por conta</h3>${db.accounts.filter(a=>a.active!==false).map(a=>{let v=rows.filter(t=>t.kind==='expense'&&t.accountID===a.id).reduce((s,t)=>s+t.amount,0);return {name:a.name,v}}).sort((a,b)=>b.v-a.v).map(a=>`<div class="sub-row"><strong>${esc(a.name)}</strong><span>${money(a.v)} · ${expense?(100*a.v/expense).toFixed(1):'0'}% despesas</span></div>`).join('')}</section>`}
+function drawReport(){let el=document.getElementById('reportResults');if(!el)return;let rows=reportRows(),income=rows.filter(t=>t.kind==='income').reduce((s,t)=>s+t.amount,0),expense=rows.filter(t=>t.kind==='expense').reduce((s,t)=>s+t.amount,0);let group={};for(let t of rows){for(let a of t.allocations?.length?t.allocations:[{category:t.category,amount:t.amount}]){let c=db.categories.find(c=>c.name===a.category);if(!c||!document.querySelector(`.report-category[value="${c.id}"]`)?.checked)continue;group[a.category]=(group[a.category]||0)+Math.round(t.amount*a.amount/t.amount)}}el.innerHTML=`<div class="cards"><div class="card"><small>Receitas no período</small><strong class="green">${money(income)}</strong></div><div class="card"><small>Despesas no período</small><strong class="red">${money(expense)}</strong></div><div class="card"><small>Resultado do período</small><strong>${money(income-expense)}</strong></div><div class="card"><small>Ocorrências</small><strong>${rows.length}</strong></div></div><section class="panel"><h3>Fluxo de caixa — gráfico</h3>${flowGraph(rows)}</section><section class="panel"><h3>Despesas por categoria (maior para menor)</h3>${categoryBreakdown(rows,income,expense)}</section><section class="panel"><h3>Despesas e receitas por vencimento</h3><div class="tablewrap"><table><thead><tr><th>Vencimento</th><th>Operação</th><th>Tipo</th><th>Situação</th><th>Valor</th></tr></thead><tbody>${rows.map(t=>`<tr><td>${esc(t.dueDate)}</td><td>${esc(t.description)}${t.projected?' <span class="pill">Projeção</span>':''}</td><td>${t.kind==='income'?'Receita':'Despesa'}</td><td>${t.reportStatus}</td><td>${money(t.amount)}</td></tr>`).join('')||'<tr><td colspan="5">Nenhuma ocorrência no período selecionado.</td></tr>'}</tbody></table></div></section>`}
+function categoryBreakdown(rows,income,expense){let totals={};for(let t of rows.filter(x=>x.kind==='expense')){let parts=t.allocations?.length?t.allocations:[{category:t.category,amount:t.amount}];let all=parts.reduce((s,a)=>s+a.amount,0)||1;for(let a of parts){let v=Math.round(t.amount*a.amount/all);totals[a.category||'Outros']=(totals[a.category||'Outros']||0)+v}}return Object.entries(totals).sort((a,b)=>b[1]-a[1]).map(([name,value])=>`<div class="sub-row"><strong>${esc(name)}</strong><span>${money(value)} · ${expense?(value/expense*100).toFixed(1):'0'}% despesas · ${income?(value/income*100).toFixed(1):'—'}% receitas</span></div>`).join('')||'<p class="muted">Sem despesas no período.</p>'}
+function exportFlowCSV(){let rows=reportRows(),cols=['Vencimento','Descrição','Tipo','Situação','Valor (R$)','Projetado'];let lines=[cols.join(';'),...rows.map(t=>[t.dueDate,t.description,t.kind==='income'?'Receita':'Despesa',t.reportStatus,(t.amount/100).toFixed(2).replace('.',','),t.projected?'Sim':'Não'].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';'))];let url=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='fluxo_caixa_v052.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function toggleAccount(id,value){db.accounts.find(a=>a.id===id).included=value;save();render()}function audit(t,action,before){db.audit.push({id:uid(),transactionID:t.id,at:new Date().toISOString(),action,before,after:JSON.stringify(t)})}function changeStatus(id,status){let t=db.transactions.find(x=>x.id===id);if(!t)return;let before=JSON.stringify(t);t.status=status;t.settledDate=status==='confirmed'?today():t.settledDate;audit(t,'Status: '+status,before);save();render()}function processAutomatic(){let n=0;for(let t of db.transactions){if(t.status==='pending'&&t.mode==='automatic'&&t.dueDate<=today()){let before=JSON.stringify(t);t.status='presumed';t.settledDate=t.dueDate;audit(t,'Efetivação presumida',before);n++}}save();render();alert(n+' operação(ões) processada(s). Efetivação automática não comprova pagamento bancário.')}
+function openForm(type,kind='expense',id=null){formType=type;editId=id;let obj=(type==='account'?db.accounts:type==='card'?db.cards:db.transactions).find(x=>x.id===id)||{};document.getElementById('modalTitle').textContent=id?'Editar registro':type==='account'?'Nova conta':type==='card'?'Novo cartão':'Novo lançamento';let f='';if(type==='account'){f=field('name','Nome',input('name','text',obj.name,'required'),true)+field('kind','Tipo',sel('kind',['Corrente','Poupança','Dinheiro','Aplicação','Digital','Refeição','Alimentação','Transferência','FGTS','Outra'].concat(obj.kind==='Caixa'?['Caixa']:[]).map(x=>[x,x]),obj.kind))+field('opening','Saldo inicial (R$)',input('opening','text',obj.opening===undefined?'0':(obj.opening/100).toFixed(2).replace('.',','),'required'))+field('included','Participa do consolidado?',`<label class="check"><input type="checkbox" name="included" ${obj.included!==false?'checked':''}> Sim</label>`)}else if(type==='card'){f=field('name','Nome do cartão',input('name','text',obj.name,'required'),true)+field('dueDay','Dia de vencimento',input('dueDay','number',obj.dueDay||10,'min="1" max="31" required'))+field('daysBefore','Fechamento (dias antes do vencimento)',input('daysBefore','number',obj.daysBefore??7,'min="0" max="28" required'))}else{f=field('kind','Tipo',sel('kind',[['expense','Despesa'],['income','Receita'],['transfer','Transferência']],obj.kind||kind,'onchange="toggleTransactionFields()"'))+field('description','Descrição',input('description','text',obj.description,'required'))+field('amount','Valor (R$)',input('amount','text',obj.amount===undefined?'':(obj.amount/100).toFixed(2).replace('.',','),'required'))+field('accountID','Conta de origem (transferência) / conta movimentada',sel('accountID',[['','Selecione'],...accOpts()],obj.accountID,'required'))+`<div id="destField">${field('destinationID','Conta de destino',sel('destinationID',[['','Selecione'],...accOpts()],obj.destinationID))}</div>`+`<div id="cardField">${field('cardID','Cartão de crédito',sel('cardID',cardOpts(),obj.cardID,'onchange="suggestCardDue()"'))}</div>`+field('operationDate','Data da operação',input('operationDate','date',obj.operationDate||today(),'required onchange="suggestCardDue()"'))+field('dueDate','Vencimento (editável)',input('dueDate','date',obj.dueDate||today(),'required'))+field('counterparty','Favorecido / pagador',`<input name="counterparty" type="text" list="savedCounterparties" autocomplete="off" value="${esc(obj.counterparty||'')}" placeholder="Comece a digitar para ver sugestões"><datalist id="savedCounterparties">${[...new Set(db.transactions.map(t=>(t.counterparty||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR')).map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist>`)+`<div id="categoryField">`+field('category','Categoria',sel('category',db.categories.filter(c=>c.active && c.kind===(obj.kind||kind)).map(c=>[c.name,c.name]),obj.category||'', 'onchange="updateSubcategoryOptions()"'))+field('subcategory','Subcategoria',`<select name="subcategory" data-selected="${esc(obj.subcategory||'')}"></select>`)+`</div>`+`<div id="natureField">`+field('nature','Natureza',sel('nature',[['variable','Variável'],['fixed','Fixa']],obj.nature||'variable'))+`</div>`+`<div id="scheduleField">`+field('schedule','Tipo de operação',sel('schedule',[['single','Única'],['installments','Parcelada'],['recurring','Recorrente sem término']],obj.schedule||(obj.installmentCount?'installments':'single'),'onchange="toggleSchedule()"'))+`</div>`+field('frequency','Periodicidade / frequência',sel('frequency',[['monthly','Mensal'],['bimonthly','Bimestral'],['quarterly','Trimestral'],['semiannual','Semestral'],['annual','Anual']],obj.frequency||'monthly'))+field('mode','Efetivação',sel('mode',[['manual','Manual'],['automatic','Automática presumida']],obj.mode||'manual'))+(!id?field('installments','Quantidade de parcelas',input('installments','number',1,'min="1" max="240"')):'')+`<div class="field wide" id="allocationField"><label>Rateio por categorias (a soma deve ser igual ao valor total)</label><div id="allocationRows"></div><button type="button" onclick="addAllocationRow()">+ Adicionar categoria</button></div>`+field('notes','Observações',`<textarea name="notes" rows="3">${esc(obj.notes||'')}</textarea>`,true)+(id?field('future','Alcance da edição',sel('future',[['single','Somente este lançamento'],['future','Este e futuros pendentes (mesma série)']]),true):'');}document.getElementById('fields').innerHTML=f;document.getElementById('modal').classList.add('show');if(type==='transaction'){toggleTransactionFields();updateSubcategoryOptions();initAllocationRows(obj);toggleSchedule()}}
+function updateSubcategoryOptions(){const f=document.querySelector('[name=category]'),sub=document.querySelector('[name=subcategory]');if(!f||!sub)return;const c=db.categories.find(c=>c.name===f.value);const old=sub.dataset.selected||sub.value;sub.innerHTML=sel('unused',[['','Sem subcategoria'],...(c?.subs||[]).filter(x=>x.active).map(x=>[x.name,x.name])],old).replace(/^<select[^>]*>|<\/select>$/g,'');sub.value=[...sub.options].some(o=>o.value===old)?old:'';sub.dataset.selected=''}
+function toggleTransactionFields(){let k=document.querySelector('[name=kind]')?.value;document.getElementById('destField').classList.toggle('hidden',k!=='transfer');document.getElementById('cardField').classList.toggle('hidden',k==='transfer');for(const id of ['categoryField','natureField','scheduleField']){const section=document.getElementById(id);if(section)section.style.display=k==='transfer'?'none':''}const alloc=document.getElementById('allocationField');if(alloc)alloc.style.display=k==='transfer'?'none':'';const cat=document.querySelector('[name=category]');if(cat){const old=cat.value;cat.innerHTML=db.categories.filter(c=>c.active&&c.kind===k).map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');if([...cat.options].some(o=>o.value===old))cat.value=old;updateSubcategoryOptions()}toggleSchedule()}
+function toggleSchedule(){let f=document.querySelector('[name=schedule]')?.value;let el=document.querySelector('[name=installments]')?.closest('.field');if(el)el.style.display=f==='installments'?'':'none';let freq=document.querySelector('[name=frequency]')?.closest('.field');if(freq)freq.style.display=(f==='recurring'||f==='installments')&&document.querySelector('[name=kind]')?.value!=='transfer'?'':'none'}
+function allocationOptions(kind){return db.categories.filter(c=>c.kind===kind&&c.active).map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('')}
+function addAllocationRow(a={}){let root=document.getElementById('allocationRows');if(!root)return;let row=document.createElement('div');row.className='allocation-row';row.innerHTML=`<select class="alloc-cat" onchange="fillAllocationSubs(this)">${allocationOptions(document.querySelector('[name=kind]').value)}</select><select class="alloc-sub"><option value="">Sem subcategoria</option></select><input class="alloc-amount" type="text" placeholder="Valor R$" value="${esc(a.amount===undefined?'':(a.amount/100).toFixed(2).replace('.',','))}"><button type="button" onclick="this.parentElement.remove()">Remover</button>`;root.appendChild(row);if(a.category)row.querySelector('.alloc-cat').value=a.category;fillAllocationSubs(row.querySelector('.alloc-cat'));row.querySelector('.alloc-sub').value=a.subcategory||''}
+function fillAllocationSubs(el){let c=db.categories.find(x=>x.name===el.value);el.parentElement.querySelector('.alloc-sub').innerHTML='<option value="">Sem subcategoria</option>'+(c?.subs||[]).filter(x=>x.active).map(x=>`<option value="${esc(x.name)}">${esc(x.name)}</option>`).join('')}
+function initAllocationRows(obj){document.getElementById('allocationRows').innerHTML='';for(let a of obj.allocations||[{category:obj.category,subcategory:obj.subcategory,amount:obj.amount}])addAllocationRow(a)}
+function suggestCardDue(){let cardID=document.querySelector('[name=cardID]')?.value,op=document.querySelector('[name=operationDate]')?.value,c=db.cards.find(x=>x.id===cardID);if(c&&op)document.querySelector('[name=dueDate]').value=suggestedDue(op,c)}function closeForm(){document.getElementById('modal').classList.remove('show');editId=null}document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();try{const data=Object.fromEntries(new FormData(e.target).entries());if(formType==='category'){const name=data.name.trim();if(!name)throw Error('Informe o nome');if(db.categories.some(c=>c.id!==editId&&c.kind===data.kind&&c.name.toLowerCase()===name.toLowerCase()))throw Error('Categoria já cadastrada');let obj=db.categories.find(x=>x.id===editId);if(obj){if(categoryLinked(obj)&&(obj.name!==name||obj.kind!==data.kind))throw Error('Categoria utilizada: renomeação requer migração de referências; por segurança, mantenha o nome e utilize desativação.');obj.name=name;obj.kind=data.kind}else db.categories.push({id:uid(),name,kind:data.kind,active:true,subs:[]})}else if(formType==='subcategory'){let parent=db.categories.find(c=>c.id===data.parentID);if(!parent)throw Error('Categoria não encontrada');const name=data.name.trim();if(!name)throw Error('Informe o nome');if(parent.subs.some(x=>x.id!==editId&&x.name.toLowerCase()===name.toLowerCase()))throw Error('Subcategoria já cadastrada');let sub=parent.subs.find(x=>x.id===editId);if(sub){if(subLinked(parent,sub)&&sub.name!==name)throw Error('Subcategoria utilizada: renomeação requer migração de referências; por segurança, mantenha o nome.');sub.name=name}else parent.subs.push({id:uid(),name,active:true})}else if(formType==='account'){let obj=db.accounts.find(x=>x.id===editId);if(obj){Object.assign(obj,{name:data.name,kind:data.kind,opening:cents(data.opening),included:!!data.included})}else db.accounts.push({id:uid(),name:data.name,kind:data.kind,opening:cents(data.opening),included:!!data.included})}else if(formType==='card'){let obj=db.cards.find(x=>x.id===editId),value={name:data.name,dueDay:Number(data.dueDay),daysBefore:Number(data.daysBefore)};if(obj)Object.assign(obj,value);else db.cards.push({id:uid(),...value})}else{let amount=cents(data.amount);if(amount<=0)throw Error('Informe um valor positivo');if(!data.accountID)throw Error('Selecione uma conta');if(data.kind==='transfer'&&(!data.destinationID||data.accountID===data.destinationID))throw Error('Escolha contas diferentes para a transferência');let allocations=[];if(data.kind!=='transfer'){allocations=[...document.querySelectorAll('.allocation-row')].map(row=>({category:row.querySelector('.alloc-cat').value,subcategory:row.querySelector('.alloc-sub').value,amount:cents(row.querySelector('.alloc-amount').value)}));if(!allocations.length||allocations.some(a=>!a.category)||allocations.reduce((s,a)=>s+a.amount,0)!==amount)throw Error('O rateio deve distribuir exatamente o valor total da operação.')}let value={nature:data.kind==='transfer'?null:data.nature||'variable',schedule:data.kind==='transfer'?'single':data.schedule||'single',frequency:data.kind==='transfer'?null:data.frequency||'monthly',allocations,kind:data.kind,description:data.description,amount,accountID:data.accountID,destinationID:data.kind==='transfer'?data.destinationID:null,cardID:data.kind==='transfer'?null:data.cardID||null,operationDate:data.operationDate,dueDate:data.dueDate,counterparty:data.counterparty||'',category:data.kind==='transfer'?'':data.category||'Outros',subcategory:data.kind==='transfer'?'':data.subcategory||'',mode:data.mode||'manual',notes:data.notes||''};if(editId){let t=db.transactions.find(x=>x.id===editId);let targets=data.future==='future'&&t.seriesID?db.transactions.filter(x=>x.seriesID===t.seriesID&&x.installment>=t.installment&&x.status==='pending'):[t];for(let item of targets){let before=JSON.stringify(item),newValue={...value};if(item!==t){newValue.operationDate=item.operationDate;newValue.dueDate=dateAdd(value.dueDate,(item.installment-t.installment)*({monthly:1,bimonthly:2,quarterly:3,semiannual:6,annual:12}[value.frequency]||1))}if(item.status==='reconciled'){if(!confirm('Este lançamento está conciliado. Editar exigirá nova conciliação. Continuar?'))throw Error('Edição cancelada');item.status='confirmed'}Object.assign(item,newValue);audit(item,'Edição',before)}}else{let count=data.kind!=='transfer'&&data.schedule==='installments'?Math.max(1,Number(data.installments)||1):1;if(count>240)throw Error('Máximo de 240 parcelas');let series=count>1?uid():null,base=Math.floor(amount/count),remainder=amount%count;for(let i=0;i<count;i++){let part=base+(i<remainder?1:0),allocated=0,partAlloc=allocations.map((a,j)=>{let v=j===allocations.length-1?part-allocated:Math.floor(part*a.amount/amount);allocated+=v;return {...a,amount:v}});db.transactions.push({id:uid(),...value,allocations:partAlloc,amount:part,dueDate:dateAdd(value.dueDate,i*({monthly:1,bimonthly:2,quarterly:3,semiannual:6,annual:12}[value.frequency]||1)),status:'pending',settledDate:null,seriesID:series,installment:count>1?i+1:null,installmentCount:count>1?count:null})}}}save();closeForm();render()}catch(err){alert(err.message)}});
+function renderCategories(){return `<div class="toolbar"><button class="primary" onclick="openCategory()">+ Nova categoria</button></div><div class="category-stack">${db.categories.map(c=>`<section class="panel"><div class="category-head"><div><h3>${esc(c.name)}</h3><span class="sub">${c.kind==='income'?'Receita':'Despesa'} · ${c.active?'Ativa':'Inativa'}</span></div><div class="actions"><button onclick="openCategory('${c.id}')">Editar</button><button onclick="toggleCategory('${c.id}')">${c.active?'Desativar':'Ativar'}</button><button onclick="deleteCategory('${c.id}')">Excluir</button></div></div><h4>Subcategorias</h4>${(c.subs||[]).map(x=>`<div class="sub-row"><span>${esc(x.name)} ${x.active?'':'(inativa)'}</span><div class="actions"><button onclick="openSubcategory('${c.id}','${x.id}')">Editar</button><button onclick="toggleSubcategory('${c.id}','${x.id}')">${x.active?'Desativar':'Ativar'}</button><button onclick="deleteSubcategory('${c.id}','${x.id}')">Excluir</button></div></div>`).join('')||'<p class="muted">Sem subcategorias</p>'}<button onclick="openSubcategory('${c.id}')">+ Adicionar subcategoria</button></section>`).join('')}</div><div class="notice">Desativar preserva os lançamentos históricos.</div>`}
+function openCategory(id=null){const c=db.categories.find(x=>x.id===id);formType='category';editId=id;document.getElementById('modalTitle').textContent=c?'Editar categoria':'Nova categoria';document.getElementById('fields').innerHTML=field('name','Nome da categoria',input('name','text',c?.name||'','required maxlength="90"'),true)+field('kind','Tipo',sel('kind',[['expense','Despesa'],['income','Receita']],c?.kind||'expense'));document.getElementById('modal').classList.add('show')}
+function openSubcategory(categoryID,id=null){const c=db.categories.find(x=>x.id===categoryID),sub=c?.subs.find(x=>x.id===id);if(!c)return;formType='subcategory';editId=id;document.getElementById('modalTitle').textContent='Subcategoria de '+c.name;document.getElementById('fields').innerHTML=field('parentID','Categoria',`<input type="hidden" name="parentID" value="${esc(c.id)}"><input disabled value="${esc(c.name)}">`,true)+field('name','Nome da subcategoria',input('name','text',sub?.name||'','required maxlength="90"'),true);document.getElementById('modal').classList.add('show')}
+function toggleCategory(id){const c=db.categories.find(x=>x.id===id);if(!c)return;c.active=!c.active;save();render()}
+function toggleSubcategory(catID,id){const c=db.categories.find(x=>x.id===catID),sub=c?.subs.find(x=>x.id===id);if(!sub)return;sub.active=!sub.active;save();render()}
+
+function accountLinked(id){return db.transactions.some(t=>t.accountID===id||t.destinationID===id)||db.cards.some(c=>c.accountID===id)}
+function deleteAccount(id){let a=db.accounts.find(x=>x.id===id);if(!a)return;if(accountLinked(id)){alert('Conta com movimentações ou vínculos: não pode ser excluída. Utilize Desativar.');return}if(!confirm('Excluir definitivamente a conta '+a.name+'? Esta ação não pode ser desfeita.'))return;db.accounts=db.accounts.filter(x=>x.id!==id);db.audit.push({id:uid(),at:new Date().toISOString(),action:'Exclusão de conta sem vínculos',before:JSON.stringify(a)});save();render()}
+function toggleAccountActive(id){let a=db.accounts.find(x=>x.id===id);if(!a)return;let bal=balances()[id]||0;if(a.active!==false&&bal!==0&&!confirm('Esta conta possui saldo de '+money(bal)+'. Desativar não transfere nem apaga o saldo. Continuar?'))return;a.active=a.active===false;db.audit.push({id:uid(),at:new Date().toISOString(),action:a.active?'Reativação de conta':'Desativação de conta',accountID:id});save();render()}
+function categoryLinked(c){return db.transactions.some(t=>t.category===c.name||(t.allocations||[]).some(a=>a.category===c.name))}
+function subLinked(c,sub){return db.transactions.some(t=>(t.category===c.name&&t.subcategory===sub.name)||(t.allocations||[]).some(a=>a.category===c.name&&a.subcategory===sub.name))}
+function deleteCategory(id){let c=db.categories.find(x=>x.id===id);if(!c)return;if(categoryLinked(c)){alert('Categoria já utilizada: somente é permitido desativar.');return}if(c.subs?.length){alert('Exclua primeiro as subcategorias desta categoria.');return}if(!confirm('Excluir definitivamente a categoria '+c.name+'?'))return;db.categories=db.categories.filter(x=>x.id!==id);save();render()}
+function deleteSubcategory(cid,id){let c=db.categories.find(x=>x.id===cid),sub=c?.subs.find(x=>x.id===id);if(!sub)return;if(subLinked(c,sub)){alert('Subcategoria já utilizada: somente é permitido desativar.');return}if(!confirm('Excluir definitivamente '+c.name+' / '+sub.name+'?'))return;c.subs=c.subs.filter(x=>x.id!==id);save();render()}
+function deleteTransaction(id){let t=db.transactions.find(x=>x.id===id);if(!t)return;let warning=t.status==='reconciled'?'ATENÇÃO: lançamento conciliado. A exclusão invalidará sua conciliação e exigirá nova conferência dos extratos. ':'';if(!confirm(warning+'Excluir '+t.description+' ('+money(t.amount)+')? Os saldos serão recalculados automaticamente, inclusive nas duas contas de transferências.'))return;db.audit.push({id:uid(),transactionID:id,at:new Date().toISOString(),action:'Exclusão de lançamento',before:JSON.stringify(t),after:null});db.transactions=db.transactions.filter(x=>x.id!==id);save();render()}
+
+function downloadBackup(){const data={format:'minhas-financas',schema:5,exportedAt:new Date().toISOString(),data:db};const a=document.createElement('a');const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=url;a.download='minhas-financas-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+async function restoreBackup(e){
+ if(typeof mf90Enabled!=='undefined'&&(mf90Enabled||localStorage.getItem(MF90_PENDING))){alert('Desative a sincronização e conclua eventual recuperação antes de restaurar.');e.target.value='';return;}
+ const file=e.target.files?.[0];if(!file)return;
+ const previousDb=db;
+ try{
+  const backup=JSON.parse(await file.text());
+  if(backup.format!=='minhas-financas'||![3,4,5].includes(backup.schema)||!backup.data||
+     !['accounts','categories','transactions','cards','audit'].every(k=>Array.isArray(backup.data[k])))
+   throw Error('Arquivo incompatível ou incompleto');
+  if(localStorage.getItem(KEY)!==lastPersistedRaw)
+   throw Error('Dados alterados em outra aba. Recarregue antes de restaurar.');
+  if(!confirm('A restauração substituirá os dados deste navegador. Confirme que possui um backup anterior. Continuar?'))return;
+  // Não modifica o banco em memória antes de verificar a estrutura completa.
+  const candidate=JSON.parse(JSON.stringify(backup.data));
+  candidate.accounts.forEach(a=>{if(a.active===undefined)a.active=true});
+  const proposedRaw=JSON.stringify(candidate);
+  MinhasFinancasStorageSafe.parse(proposedRaw);
+  if(lastPersistedRaw===null){
+   if(localStorage.getItem(KEY)!==null)throw Error('Dados locais modificados');
+   localStorage.setItem(KEY,proposedRaw);
+  }else if(lastPersistedRaw!==proposedRaw){
+   MinhasFinancasStorageSafe.apply(localStorage,KEY,lastPersistedRaw,proposedRaw);
+  }
+  lastPersistedRaw=proposedRaw;
+  db=candidate;upgradeCategories();render();alert('Backup restaurado.');
+ }catch(err){db=previousDb;alert('Falha na restauração: '+err.message)}
+ finally{e.target.value=''}
+}
+function exportCSV(report=false){let items=report?filtered(true):filtered(),columns=['kind','description','amount','operationDate','dueDate','accountID','cardID','category','subcategory','status','counterparty','notes'];let csv=[columns.join(';'),...items.map(t=>columns.map(k=>'"'+String(k==='amount'?(t.amount/100).toFixed(2).replace('.',','):t[k]??'').replace(/"/g,'""')+'"').join(';')) ].join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'}));a.download='minhas_financas_lancamentos.csv';a.click();URL.revokeObjectURL(a.href)}window.addEventListener('storage',event=>{
+ if(event.key!==KEY)return;
+ if(event.newValue===lastPersistedRaw)return;
+ let banner=document.getElementById('mfConcurrentWarning');
+ if(!banner){banner=document.createElement('div');banner.id='mfConcurrentWarning';banner.setAttribute('role','alert');
+ banner.style.cssText='position:fixed;left:12px;right:12px;top:10px;z-index:9999;background:#fff3d1;color:#543b00;border:2px solid #a77600;border-radius:9px;padding:12px;font-weight:600;box-shadow:0 3px 16px #0003';
+ document.body.appendChild(banner);}
+ banner.textContent='Os dados foram modificados em outra aba. Não faça novos lançamentos nesta aba. Recarregue a página para consultar a versão atual.';
+});
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{if(typeof mfCloudBusy!=='undefined'&&mfCloudBusy){return;}page=b.dataset.page;render()}));render();
+</script><script>
+function toggleMobileMenu(force){
+ const open=typeof force==='boolean'?force:!document.body.classList.contains('mobile-menu-open');
+ document.body.classList.toggle('mobile-menu-open',open);
+ document.querySelector('.mobile-menu-toggle')?.setAttribute('aria-expanded',String(open));
+}
+document.querySelectorAll('.side [data-page], .mobilebar [data-page]').forEach(button=>button.addEventListener('click',()=>toggleMobileMenu(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMobileMenu(false)});
+
+/* v0.5.7: diagnóstico local somente leitura, sem envio de dados financeiros. */
+let integrityReport=null;
+async function checkLocalIntegrity(){
+ const el=document.getElementById('integrityResult');
+ if(el)el.textContent='Verificando integridade local...';
+ try{
+  const raw=localStorage.getItem(KEY);
+  if(raw===null)throw Error('Não existe uma cópia gravada na chave principal.');
+  const persisted=JSON.parse(raw);
+  for(const name of ['accounts','categories','transactions','cards','audit']){
+   if(!Array.isArray(persisted[name]))throw Error('Estrutura incompatível: '+name);
+  }
+  const memory=JSON.stringify(db);
+  const localMatchesMemory=raw===memory;
+  const journal=localStorage.getItem(KEY+'__sync_journal');
+  const bytes=new TextEncoder().encode(raw);
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(b=>b.toString(16).padStart(2,'0')).join('');
+  integrityReport={format:'minhas-financas-integrity-report',schema:1,checkedAt:new Date().toISOString(),
+   storageKey:KEY,sha256:hash,counts:Object.fromEntries(['accounts','categories','transactions','cards','audit'].map(k=>[k,persisted[k].length])),
+   memoryMatchesStorage:localMatchesMemory,pendingRecoveryJournal:journal!==null,
+   status:localMatchesMemory&&!journal?'CONSISTENTE':'REQUER_VERIFICACAO',readOnly:true};
+  if(el)el.textContent='Status: '+integrityReport.status+'\nSHA-256: '+hash+'\n'+
+   Object.entries(integrityReport.counts).map(([k,v])=>k+': '+v).join('\n')+
+   '\nMemória corresponde ao armazenamento: '+(localMatchesMemory?'SIM':'NÃO')+
+   '\nRecuperação pendente: '+(journal?'SIM':'NÃO')+'\nNenhuma gravação realizada.';
+ }catch(e){integrityReport=null;if(el)el.textContent='Verificação não concluída: '+e.message;}
+}
+function downloadIntegrityReport(){
+ if(!integrityReport){alert('Execute primeiro a verificação de integridade local.');return;}
+ const blob=new Blob([JSON.stringify(integrityReport,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='minhas-financas-integridade-'+today()+'.json';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+</script><script>
+/* v0.5.9: autenticação temporária e comparação somente leitura com Supabase. */
+let mfCloudSessionEmail="",mfCloudToken=null,mfCloudBusy=false,mfCloudMergePlan=null,mfCloudBackupExported=false,mfCloudSessionConfig=null;
+function mfRestoreCloudPanel(){
+ const panel=document.getElementById('mfCloudPanel');if(!panel)return;
+ if(mfCloudToken&&mfCloudSessionConfig){
+  document.getElementById('mfCloudUrl').value=mfCloudSessionConfig.url;
+  document.getElementById('mfCloudKey').value=mfCloudSessionConfig.key;
+  document.getElementById('mfCloudEmail').value=mfCloudSessionEmail;
+  for(const id of ['mfCloudCompare','mfCloudPrepare','mfSyncAnchor','mfSyncInitialize','mfSyncPush','mfSyncPushBackup','mfSyncPreflight','mfSyncDecision','mfSyncAssistant','mfSyncPullPreview','mfSyncPullExport','mfSyncPullApply'])document.getElementById(id).disabled=false;
+  mfInitControls();
+  mfCloudOutput('Sessão autenticada preservada. Comandos disponíveis.');
+  mfAutoStatusCheck();
+ }
+}
+function openCloudPanel(){const el=document.getElementById('mfCloudPanel');if(el){el.hidden=!el.hidden;if(!el.hidden&&mfCloudToken&&document.getElementById("mfSyncDecision").disabled&&!mfCloudBusy)mfRestoreCloudPanel();}}
+function mfCloudOutput(s){const el=document.getElementById('mfCloudOutput');if(el)el.textContent=s;}
+function mfCloudLogout(){
+ if(mfCloudBusy){mfCloudOutput('Operação em andamento. Aguarde a conclusão antes de sair.');return;}
+ mfInitPlan=null;mfInitControls();mfPushBackupProof=null;mfSyncPullPlan=null;mfSyncPullBackupSaved=false;
+ mfSyncUserId=null;mfCloudBackupExported=false;mfCloudMergePlan=null;
+ mfCloudToken=null;mfCloudSessionConfig=null;mfCloudSessionEmail='';
+ for(const id of ['mfCloudCompare','mfCloudPrepare','mfCloudExport','mfCloudApply',
+  'mfSyncAssistant','mfSyncPushBackup','mfSyncInitialize','mfSyncAnchor','mfSyncPreflight',
+  'mfSyncDecision','mfSyncPush','mfSyncPullPreview','mfSyncPullExport','mfSyncPullApply']){
+  const button=document.getElementById(id);if(button)button.disabled=true;
+ }
+ if(typeof mfAutoStatusStop==='function')mfAutoStatusStop();
+ const password=document.getElementById('mfCloudPassword');if(password)password.value='';
+ mfCloudOutput('Sessão desta página encerrada.');
+}
+function mfCloudConfig(){
+ if(mfCloudSessionConfig){const u=document.getElementById('mfCloudUrl'),k=document.getElementById('mfCloudKey');if(k?.value&&(k.value.trim()!==mfCloudSessionConfig.key||u?.value.trim().replace(/\/+$/,'')!==mfCloudSessionConfig.url))throw Error('Configuração alterada; saia e entre novamente.');return {...mfCloudSessionConfig};}
+ const url=document.getElementById('mfCloudUrl').value.trim().replace(/\/+$/,'');
+ const key=document.getElementById('mfCloudKey').value.trim();
+ if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url))throw Error('URL Supabase inválida');
+ if(!key.startsWith('sb_publishable_'))throw Error('Use somente uma publishable key');
+ if(mfCloudSessionConfig&&(url!==mfCloudSessionConfig.url||key!==mfCloudSessionConfig.key))throw Error('Configuração do Supabase alterada durante a sessão. Saia e entre novamente.');
+ return {url,key};
+}
+async function mfCloudRequest(path,method='GET',body=null){
+ // Proteção central: não acessar dados privados sem sessão; gravação apenas pela RPC de testes.
+ if(path.startsWith('/rest/v1/')&&!mfCloudToken)throw Error('Sessão não autenticada: operação bloqueada.');
+ if(method!=='GET'&&path.startsWith('/rest/v1/')&&
+    !(method==='POST'&&path==='/rest/v1/rpc/save_finance_snapshot_test'))
+   throw Error('Gravação fora da RPC transacional de testes bloqueada.');
+ const {url,key}=mfCloudConfig();
+ const headers={'apikey':key,'Content-Type':'application/json'};
+ if(mfCloudToken)headers.Authorization='Bearer '+mfCloudToken;
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000);
+ let res,raw;try{res=await fetch(url+path,{method,headers,cache:'no-store',signal:controller.signal,body:body===null?undefined:JSON.stringify(body)});raw=await res.text();}finally{clearTimeout(timeout);}let data;try{data=JSON.parse(raw)}catch{data={message:raw.slice(0,150)}}
+ if(!res.ok)throw Error((data.error_description||data.message||data.error||'Erro HTTP')+' ('+res.status+')');
+ return data;
+}
+async function mfCloudLogin(){
+ if(mfCloudBusy)return;
+ if(mfCloudToken){mfRestoreCloudPanel();return;}
+ mfCloudBusy=true;mfPushBackupProof=null;mfSyncPullPlan=null;mfSyncPullBackupSaved=false;mfCloudMergePlan=null;mfCloudToken=null;mfCloudSessionConfig=null;mfCloudOutput('Autenticando...');
+ try{
+  const email=document.getElementById('mfCloudEmail').value.trim();
+  const password=document.getElementById('mfCloudPassword').value;
+  if(!email||!password)throw Error('Informe e-mail e senha');
+  const result=await mfCloudRequest('/auth/v1/token?grant_type=password','POST',{email,password});
+  if(!result.access_token)throw Error('Login sem token');
+  mfCloudToken=result.access_token;
+  const user=await mfCloudRequest('/auth/v1/user');
+  if(!user.id)throw Error('Identificação do usuário não confirmada');
+  mfSyncUserId=user.id;
+  mfCloudSessionConfig=mfCloudConfig();mfCloudSessionEmail=email;
+  document.getElementById('mfCloudCompare').disabled=false;document.getElementById('mfCloudPrepare').disabled=false;document.getElementById('mfSyncAnchor').disabled=false;document.getElementById('mfSyncInitialize').disabled=false;document.getElementById('mfSyncPush').disabled=false;document.getElementById('mfSyncPushBackup').disabled=false;document.getElementById('mfSyncPreflight').disabled=false;document.getElementById('mfSyncDecision').disabled=false;document.getElementById('mfSyncAssistant').disabled=false;document.getElementById('mfSyncPullPreview').disabled=false;document.getElementById('mfSyncPullExport').disabled=false;document.getElementById('mfSyncPullApply').disabled=false;
+  mfCloudOutput('Autenticado. Comparação disponível. Nenhuma gravação realizada.');mfAutoStatusStart();
+ }catch(e){if(typeof mfAutoStatusStop==='function')mfAutoStatusStop();mfCloudToken=null;mfCloudSessionConfig=null;mfSyncUserId=null;mfPushBackupProof=null;mfSyncPullPlan=null;mfSyncPullBackupSaved=false;mfCloudMergePlan=null;mfCloudBackupExported=false;for(const id of ['mfSyncPushBackup','mfSyncInitialize','mfSyncAnchor','mfSyncPreflight','mfSyncDecision','mfSyncPush','mfSyncPullPreview','mfSyncPullExport','mfSyncPullApply','mfCloudCompare','mfCloudPrepare','mfCloudExport','mfSyncAssistant']){const b=document.getElementById(id);if(b)b.disabled=true;}mfCloudOutput('Falha: '+e.message)}
+ finally{const password=document.getElementById('mfCloudPassword');if(password)password.value='';mfCloudBusy=false;}
+}
+async function mfCloudDigest(obj){const bytes=new TextEncoder().encode(JSON.stringify(obj));return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(x=>x.toString(16).padStart(2,'0')).join('');}
+async function mfCloudCompareData(){
+ if(mfCloudBusy){mfCloudOutput('Outra operação em andamento. Aguarde.');return;}mfCloudMergePlan=null;document.getElementById('mfCloudExport').disabled=true;mfCloudBackupExported=false;mfCloudBusy=true;mfCloudOutput('Conferindo...');
+ try{
+  if(!mfCloudToken)throw Error('Entre no Supabase');
+  const before=localStorage.getItem(KEY);
+  if(!before)throw Error('Dados locais ausentes');
+  const local=JSON.parse(before);
+  const rows=await mfCloudRequest('/rest/v1/finance_snapshots_test?select=revision,data,updated_at&user_id=eq.'+encodeURIComponent(await mfSyncIdentity())+'&limit=2');
+  if(!Array.isArray(rows)||rows.length!==1)throw Error('Cópia na nuvem de testes não encontrada');
+  const remote=rows[0].data;
+  const sections=['accounts','categories','transactions','cards','audit'];
+  for(const section of sections)if(!Array.isArray(local[section])||!Array.isArray(remote?.[section]))throw Error('Estrutura incompatível: '+section);
+  const result=[];let financialEqual=true;
+  for(const section of sections){
+   const eq=await mfCloudDigest(mfCloudCanonical(local[section]))===await mfCloudDigest(mfCloudCanonical(remote[section]));
+   if(section!=='audit'&&!eq)financialEqual=false;
+   result.push(section+': local '+local[section].length+' / nuvem '+remote[section].length+' — '+(eq?'IDÊNTICO':'DIFERENTE'));
+  }
+  if(localStorage.getItem(KEY)!==before)throw Error('Dados locais alterados durante a consulta. Refaça a conferência.');
+  mfLastCloudInspection={revision:Number(rows[0].revision),counts:Object.fromEntries(sections.map(k=>[k,remote[k].length])),at:new Date().toLocaleString('pt-BR'),userId:await mfSyncIdentity(),project:mfCloudConfig().url};
+  mfCloudOutput('CONFERÊNCIA DA BASE ISOLADA (NÃO É A TELA CONTAS)\nTabela: finance_snapshots_test\nRevisão: '+rows[0].revision+'\n'+result.join('\n')+'\nDados financeiros: '+(financialEqual?'IDÊNTICOS':'DIVERGENTES — NÃO SINCRONIZAR')+'\nTela Contas: '+db.accounts.length+' conta(s) na base OPERACIONAL deste navegador.'+'\nA conferência NÃO importa contas para a tela Contas.'+'\nArmazenamento local: NÃO MODIFICADO\nSupabase: NÃO MODIFICADO');
+ }catch(e){mfCloudOutput('Conferência não concluída: '+e.message+'\nNenhuma gravação realizada.');}
+ finally{mfCloudBusy=false;}
+}
+
+/* Estado visível: a comparação de snapshots não é a importação para a base operacional. */
+function mfOperationalStatusHTML(){
+ const count=db.accounts.length;
+ const cloud=mfLastCloudInspection;
+ const cloudLine=cloud&&mfCloudToken&&mfCloudSessionConfig&&cloud.project===mfCloudSessionConfig.url
+  ? 'Última conferência manual: '+cloud.counts.accounts+' conta(s), revisão '+cloud.revision+' ('+cloud.at+'). Essa consulta não modifica dados.'
+  : 'Não há conferência manual detalhada registrada nesta sessão. Consulte o indicador de sincronização acima.';
+ const autoLine=window.mf091Ui?.message||'Sincronização automática desativada. A ativação é opcional e depende de autenticação e referência válida.';
+ return `<section class="panel" role="status" style="border-left:4px solid #1764a7"><strong>Origem dos dados exibidos</strong><p style="margin:8px 0">Esta tela utiliza a base OPERACIONAL LOCAL de testes deste navegador: <strong>${count} conta(s)</strong>. O diagnóstico compara essa base com a cópia da nuvem de testes; não modifica dados por si só.</p><p class="muted" style="margin:8px 0">${esc(cloudLine)}</p><p id="mf091OriginSync" class="muted" style="margin:8px 0">${esc(autoLine)}</p></section>`;
+}
+/* v0.5.9: preparo de conciliação somente leitura; nunca altera localStorage ou Supabase. */
+function mfCloudCanonical(value){
+ if(Array.isArray(value))return value.map(mfCloudCanonical);
+ if(value&&typeof value==='object')return Object.fromEntries(Object.keys(value).sort().map(k=>[k,mfCloudCanonical(value[k])]));
+ return value;
+}
+async function mfCloudPrepareMerge(){
+ if(mfCloudBusy)return;
+ mfCloudBusy=true;mfCloudMergePlan=null;mfCloudBackupExported=false;
+ document.getElementById('mfCloudExport').disabled=true;
+ mfCloudOutput('Preparando conciliação segura...');
+ try{
+  if(!mfCloudToken)throw Error('Autentique-se no Supabase.');
+  const raw=localStorage.getItem(KEY);
+  if(!raw)throw Error('Dados locais ausentes.');
+  const local=JSON.parse(raw);
+  const rows=await mfCloudRequest('/rest/v1/finance_snapshots_test?select=revision,data,updated_at&user_id=eq.'+encodeURIComponent(await mfSyncIdentity())+'&limit=2');
+  if(!Array.isArray(rows)||rows.length!==1)throw Error('É necessário encontrar exatamente uma cópia da nuvem.');
+  const row=rows[0],remote=row.data;
+  if(!Number.isSafeInteger(Number(row.revision))||Number(row.revision)<1)throw Error('Revisão remota inválida.');
+  for(const field of ['accounts','categories','transactions','cards','audit']){
+   if(!Array.isArray(local[field])||!Array.isArray(remote?.[field]))throw Error('Estrutura incompatível: '+field);
+  }
+  for(const field of ['accounts','categories','transactions','cards']){
+   if(await mfCloudDigest(mfCloudCanonical(local[field]))!==await mfCloudDigest(mfCloudCanonical(remote[field])))
+    throw Error('Divergência financeira em '+field+'. Nenhuma proposta gerada.');
+  }
+  const merged=JSON.parse(JSON.stringify(local));
+  const existing=new Set(local.audit.map(x=>JSON.stringify(mfCloudCanonical(x))));
+  let added=0;
+  for(const event of remote.audit){
+   const sig=JSON.stringify(mfCloudCanonical(event));
+   if(!existing.has(sig)){merged.audit.push(event);existing.add(sig);added++;}
+  }
+  if(localStorage.getItem(KEY)!==raw)throw Error('Dados locais mudaram durante a conferência.');
+  const [originalHash,cloudHash,proposedHash]=await Promise.all([mfCloudDigest(mfCloudCanonical(local)),mfCloudDigest(mfCloudCanonical(remote)),mfCloudDigest(mfCloudCanonical(merged))]);
+  mfCloudMergePlan={format:'minhas-financas-proposta-conciliacao',version:1,createdAt:new Date().toISOString(),cloudRevision:Number(row.revision),cloudUpdatedAt:row.updated_at,addedAuditEvents:added,originalHash,cloudHash,proposedHash,originalLocal:local,proposedLocal:merged,mode:'EXPORT_ONLY_NO_WRITES',sourceRaw:raw};
+  document.getElementById('mfCloudExport').disabled=false;document.getElementById('mfCloudApply').disabled=true;
+  mfCloudOutput('PRÉVIA APROVADA (sem gravação)\nRevisão da nuvem: '+row.revision+'\nAuditoria local: '+local.audit.length+'\nAuditoria nuvem: '+remote.audit.length+'\nEventos adicionais: '+added+'\nAuditoria proposta: '+merged.audit.length+'\nSHA-256 original: '+originalHash+'\nSHA-256 proposto: '+proposedHash+'\nSHA-256 nuvem: '+cloudHash+'\nDados financeiros: IDÊNTICOS\nGravação local: NÃO\nGravação na nuvem: NÃO');
+ }catch(e){mfCloudOutput('Conciliação bloqueada: '+e.message+'\nNenhum dado modificado.');}
+ finally{mfCloudBusy=false;}
+}
+function mfCloudExportMerge(){
+ const plan=mfCloudMergePlan;
+ if(!plan){mfCloudOutput('Execute primeiro a conferência.');return;}
+ if(localStorage.getItem(KEY)!==plan.sourceRaw){mfCloudMergePlan=null;document.getElementById('mfCloudExport').disabled=true;mfCloudOutput('Dados locais mudaram. Refaça a conferência.');return;}
+ const {sourceRaw,...safePlan}=plan;
+ const blob=new Blob([JSON.stringify(safePlan,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='minhas-financas-PROPOSTA-CONCILIACAO-v059.json';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ mfCloudBackupExported=true;document.getElementById('mfCloudApply').disabled=false;
+ mfCloudOutput('Download de backup solicitado ao navegador. Confira se o arquivo foi salvo antes de aplicar.');
+}
+
+/* v0.6.0: aplica SOMENTE auditoria local, após backup explícito e revalidação remota. */
+async function mfCloudApplyMerge(){
+ if(mfCloudBusy)return;
+ const plan=mfCloudMergePlan;
+ if(!plan||!mfCloudBackupExported){mfCloudOutput('Primeiro confira e baixe o backup.');return;}
+ if(!confirm('Confirma que o backup JSON foi salvo? A atualização modificará APENAS a auditoria local deste navegador; o Supabase não será alterado.'))return;
+ mfCloudBusy=true;
+ document.getElementById('mfCloudApply').disabled=true;
+ try{
+  if(!mfCloudToken)throw Error('Sessão Supabase encerrada.');
+  if(localStorage.getItem(KEY)!==plan.sourceRaw)throw Error('Dados locais mudaram; refaça a conciliação.');
+  const rows=await mfCloudRequest('/rest/v1/finance_snapshots_test?select=revision,data,updated_at&user_id=eq.'+encodeURIComponent(await mfSyncIdentity())+'&limit=2');
+  if(!Array.isArray(rows)||rows.length!==1)throw Error('Nuvem de testes indisponível.');
+  const remote=rows[0];
+  if(Number(remote.revision)!==plan.cloudRevision||remote.updated_at!==plan.cloudUpdatedAt||
+     await mfCloudDigest(mfCloudCanonical(remote.data))!==plan.cloudHash)
+    throw Error('A nuvem mudou desde a prévia. Atualização bloqueada.');
+  if(localStorage.getItem(KEY)!==plan.sourceRaw)throw Error('Dados locais alterados durante a conferência.');
+  const current=JSON.parse(plan.sourceRaw);
+  for(const field of ['accounts','categories','transactions','cards']){
+   if(await mfCloudDigest(mfCloudCanonical(current[field]))!==await mfCloudDigest(mfCloudCanonical(plan.proposedLocal[field])))
+    throw Error('Divergência financeira em '+field);
+  }
+  const proposedRaw=JSON.stringify(plan.proposedLocal);
+  if(await mfCloudDigest(mfCloudCanonical(JSON.parse(proposedRaw)))!==plan.proposedHash)
+   throw Error('Integridade da proposta inválida.');
+  MinhasFinancasStorageSafe.apply(localStorage,KEY,plan.sourceRaw,proposedRaw);
+  lastPersistedRaw=proposedRaw;db=JSON.parse(proposedRaw);render();
+  mfCloudOutput('Auditoria local conciliada. Eventos incorporados: '+plan.addedAuditEvents+'\nNuvem: NÃO MODIFICADA\nDados financeiros: PRESERVADOS\nAtualização local: CONFIRMADA\nSincronização automática: AINDA NÃO HABILITADA');
+  mfCloudMergePlan=null;mfCloudBackupExported=false;
+ }catch(e){mfCloudOutput('Atualização bloqueada: '+e.message+'\nConfira seu backup antes de qualquer nova tentativa.');}
+ finally{mfCloudBusy=false;}
+}
+
+/* v0.6.1 — base de sincronização + envio CAS, somente tabela de testes.
+   A base é vinculada à URL do projeto, identidade autenticada e revisão remota.
+   Nenhum envio é feito sem uma base comprovadamente idêntica. */
+let mfSyncUserId=null;
+const MF_SYNC_BASE_KEY='minhas_financas_TESTES_baseline_v072';
+async function mfSyncRead(){
+ const userId=await mfSyncIdentity();
+ const rows=await mfCloudRequest('/rest/v1/finance_snapshots_test?select=revision,data,updated_at&user_id=eq.'+encodeURIComponent(userId)+'&limit=2');
+ if(!Array.isArray(rows)||rows.length!==1)throw Error('Esperada exatamente uma cópia na nuvem de testes.');
+ const r=rows[0];
+ if(!Number.isSafeInteger(Number(r.revision))||Number(r.revision)<1)throw Error('Revisão remota inválida.');
+ for(const f of ['accounts','categories','transactions','cards','audit'])if(!Array.isArray(r.data?.[f]))throw Error('Estrutura remota inválida: '+f);
+ return r;
+}
+async function mfSyncIdentity(){
+ if(!mfCloudToken)throw Error('Faça login no Supabase.');
+ const u=await mfCloudRequest('/auth/v1/user');
+ if(!u?.id)throw Error('Usuário autenticado não identificado.');
+ if(!mfSyncUserId||u.id!==mfSyncUserId)throw Error('A identidade autenticada mudou. Encerre a sessão e entre novamente.');
+ return u.id;
+}
+async function mfSyncHash(data){return mfCloudDigest(mfCloudCanonical(data));}
+function mfSyncBaseline(){try{return JSON.parse(localStorage.getItem(MF_SYNC_BASE_KEY)||'null')}catch{return null}}
+/* Inicialização explícita de TESTES, com backup e conferência repetida.
+   Nunca importa a base financeira de produção nem escreve no Supabase. */
+function mfInitReport(message){mfInitResult=message;const el=document.getElementById("mfInitResult");if(el)el.textContent=message;mfCloudOutput("Consulte o resultado da inicialização acima.");}
+function mfInitControls(){
+ const d=document.getElementById('mfInitDownload'),a=document.getElementById('mfInitApply');
+ if(d)d.disabled=!mfInitPlan||!mfCloudToken||mfCloudBusy;
+ if(a)a.disabled=!mfInitPlan?.downloadRequested||!mfCloudToken||mfCloudBusy;
+}
+function mfInitDownloadBackup(){
+ if(mfCloudBusy||!mfCloudToken||!mfInitPlan)return;
+ const p=mfInitPlan;
+ if(localStorage.getItem(KEY)!==p.before){mfInitPlan=null;mfInitControls();mfInitReport('Base local mudou. Prepare novamente.');return;}
+ const url=URL.createObjectURL(new Blob([p.backup],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='minhas-financas-BACKUP-LOCAL-ANTES-INICIALIZACAO.json';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ p.downloadRequested=true;mfInitControls();mfInitReport('Confira o arquivo salvo em Downloads. Depois clique em Confirmar e importar base de testes.');
+}
+async function mfSyncInitializeFromCloud(apply=false){
+ if(mfCloudBusy)return;
+ mfCloudBusy=true;
+ const btn=document.getElementById('mfSyncInitialize');btn.disabled=true;
+ let stage="preparação";
+ try{
+  const userId=await mfSyncIdentity(),project=mfCloudConfig().url;
+  const before=localStorage.getItem(KEY);
+  if(before===null)throw Error('Armazenamento de testes não inicializado.');
+  const local=JSON.parse(before);
+  for(const field of ['accounts','categories','transactions','cards','audit'])
+   if(!Array.isArray(local[field]))throw Error('Dados locais de testes inválidos: '+field);
+  const remote=await mfSyncRead(),hash=await mfSyncHash(remote.data);
+  if(!Number.isSafeInteger(Number(remote.revision)))throw Error('Revisão inválida.');
+  const summary=['accounts','categories','transactions','cards','audit']
+   .map(k=>k+': local '+local[k].length+' / nuvem '+remote.data[k].length).join('\n');
+  if(!apply){
+   const backup={format:'minhas-financas-backup-inicializacao-testes',createdAt:new Date().toISOString(),project,userId,local};
+   mfInitPlan={before,project,userId,revision:Number(remote.revision),hash,backup:JSON.stringify(backup,null,2),downloadRequested:false};
+   mfInitReport('BACKUP PREPARADO. Clique em Salvar backup de inicialização.\n'+summary);return;
+  }
+  if(!mfInitPlan?.downloadRequested)throw Error('Prepare e salve o backup antes de importar.');
+  const plan=mfInitPlan;mfInitPlan=null;
+  stage='validação do backup e da referência';
+  if(plan.before!==before||plan.project!==project||plan.userId!==userId||plan.revision!==Number(remote.revision)||plan.hash!==hash)throw Error('Dados ou sessão mudaram desde o backup. Prepare novo backup.');
+  if(!confirm('Confirma que o backup foi salvo e que deseja substituir somente a base LOCAL DE TESTES?\n'+summary))throw Error('Inicialização cancelada.');
+  stage='conferência local e remota';
+  if(localStorage.getItem(KEY)!==before||lastPersistedRaw!==before)
+   throw Error('Base local alterada durante a conferência.');
+  const check=await mfSyncRead();
+  if(Number(check.revision)!==Number(remote.revision)||await mfSyncHash(check.data)!==hash)
+   throw Error('Nuvem mudou durante a conferência.');
+  const proposed=JSON.stringify(check.data);
+  MinhasFinancasStorageSafe.parse(proposed);
+  if(localStorage.getItem(KEY)!==before)throw Error('Base local alterada.');
+  // Commit em duas chaves: em falha, restaurar o snapshot anterior e a base anterior.
+  stage="gravação local protegida";
+  const previousBaseline=localStorage.getItem(MF_SYNC_BASE_KEY);
+  const newBaseline=JSON.stringify({schema:1,project,userId,
+   revision:Number(check.revision),hash,snapshot:check.data,createdAt:new Date().toISOString()});
+  try{
+   if(before!==proposed)MinhasFinancasStorageSafe.apply(localStorage,KEY,before,proposed);
+   localStorage.setItem(MF_SYNC_BASE_KEY,newBaseline);
+   if(localStorage.getItem(KEY)!==proposed||localStorage.getItem(MF_SYNC_BASE_KEY)!==newBaseline)throw Error("Gravação local não confirmada");
+  }catch(commitError){
+   let rollbackError=null;
+   try{
+    if(localStorage.getItem(KEY)!==before)localStorage.setItem(KEY,before);
+    if(previousBaseline===null)localStorage.removeItem(MF_SYNC_BASE_KEY);
+    else localStorage.setItem(MF_SYNC_BASE_KEY,previousBaseline);
+   }catch(e){rollbackError=e;}
+   if(rollbackError)throw Error('FALHA CRÍTICA na inicialização e na restauração: '+rollbackError.message+'. Não faça novas operações; preserve o backup.');
+   throw Error('Inicialização revertida sem alterar a base anterior: '+commitError.message);
+  }
+  lastPersistedRaw=proposed;db=JSON.parse(proposed);mfLastCloudInspection=null;
+  mfSyncPullPlan=null;mfPushBackupProof=null;mfPreparedBackup=null;mfCloudMergePlan=null;mfSyncPullBackupSaved=false;mfSyncPullExportRequested=false;
+  stage='apresentação do resultado';
+  mfInitReport('TESTES INICIALIZADOS PELA NUVEM. Revisão '+check.revision+
+   '\nContas locais: '+db.accounts.length+'\nSHA-256: '+hash+'\nBackup confirmado pelo usuário.\nSupabase: NÃO MODIFICADO.\nProdução: NÃO MODIFICADA.');
+  const status=document.querySelector('#page section[role="status"]');if(status)status.outerHTML=mfOperationalStatusHTML();
+ }catch(e){mfInitPlan=null;mfInitReport('Inicialização não concluída ['+stage+']: '+e.message);}
+
+ finally{mfCloudBusy=false;btn.disabled=!mfCloudToken;mfInitControls();}
+}
+async function mfSyncAnchor(){
+ if(mfCloudBusy)return;mfCloudBusy=true;
+ try{
+  const userId=await mfSyncIdentity(),project=mfCloudConfig().url;
+  const before=localStorage.getItem(KEY);if(!before)throw Error('Dados locais ausentes.');
+  const local=JSON.parse(before),remote=await mfSyncRead();
+  const [lh,rh]=await Promise.all([mfSyncHash(local),mfSyncHash(remote.data)]);
+  if(lh!==rh)throw Error('Local e nuvem são diferentes. Concilie primeiro; base NÃO registrada.');
+  if(localStorage.getItem(KEY)!==before)throw Error('Dados locais mudaram durante a conferência.');
+  const baseline={schema:1,project,userId,revision:Number(remote.revision),hash:rh,snapshot:remote.data,createdAt:new Date().toISOString()};
+  localStorage.setItem(MF_SYNC_BASE_KEY,JSON.stringify(baseline));
+  mfCloudOutput('BASE DE SINCRONIZAÇÃO REGISTRADA (apenas metadados locais)\nRevisão: '+baseline.revision+'\nSHA-256: '+rh+'\nDados financeiros: NÃO MODIFICADOS\nSupabase: NÃO MODIFICADO\nEnvio automático: DESABILITADO');
+ }catch(e){mfCloudOutput('Base bloqueada: '+e.message+'\nNenhuma gravação na nuvem.');}
+ finally{mfCloudBusy=false;}
+}
+
+/* v0.7.0 — exige exportação de backup correspondente ao estado exato do envio.
+   O clique para baixar não prova que o arquivo foi salvo; confirmação explícita permanece. */
+let mfPushBackupProof=null;
+let mfPreparedBackup=null;
+function mfSavePreparedBackup(){
+ const item=mfPreparedBackup;
+ if(!item){mfCloudOutput('Nenhum backup preparado. Clique primeiro em Baixar backup para envio.');return;}
+ if(localStorage.getItem(KEY)!==item.raw){mfPreparedBackup=null;mfPushBackupProof=null;mfCloudOutput('Dados locais mudaram. Prepare outro backup.');return;}
+ // O download é disparado DIRETAMENTE pelo clique, sem await/fetch antes.
+ const url=URL.createObjectURL(new Blob([item.json],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='minhas-financas-BACKUP-ANTES-ENVIO-v070.json';
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+ mfPushBackupProof={project:item.project,userId:item.userId,revision:item.revision,hash:item.hash,raw:item.raw};
+ mfPreparedBackup=null;
+ const b=document.getElementById('mfSavePreparedBackup');if(b)b.remove();
+ mfCloudOutput('Download solicitado diretamente pelo clique. Verifique Downloads no Windows. Se o arquivo não aparecer, NÃO envie alterações. Nenhum dado foi enviado.');
+}
+async function mfSyncPushBackup(){
+ if(mfCloudBusy){mfCloudOutput('Outra operação está em andamento. Aguarde e tente novamente.');return;}
+ mfCloudBusy=true;
+ mfPushBackupProof=null;mfPreparedBackup=null;
+ const oldButton=document.getElementById('mfSavePreparedBackup');if(oldButton)oldButton.remove();
+ mfCloudOutput('Conferindo revisão, identidade e dados antes de preparar o backup...');
+ try{
+  const userId=await mfSyncIdentity(),project=mfCloudConfig().url,base=mfSyncBaseline();
+  if(!base||base.userId!==userId||base.project!==project)throw Error('Registre primeiro uma base válida.');
+  const raw=localStorage.getItem(KEY);if(!raw)throw Error('Dados locais ausentes.');
+  const data=JSON.parse(raw);
+  for(const k of ['accounts','categories','transactions','cards','audit'])
+   if(!Array.isArray(data[k]))throw Error('Estrutura inválida: '+k);
+  const hash=await mfSyncHash(data);
+  const remote=await mfSyncRead();
+  if(Number(remote.revision)!==base.revision||await mfSyncHash(remote.data)!==base.hash)
+   throw Error('Nuvem alterada. Não é seguro preparar envio.');
+  if(localStorage.getItem(KEY)!==raw)throw Error('Dados locais alterados durante a conferência.');
+  const payload={format:'minhas-financas-backup-pre-envio',version:1,createdAt:new Date().toISOString(),
+   project,userId,revision:base.revision,sha256:hash,data};
+  mfPreparedBackup={json:JSON.stringify(payload,null,2),project,userId,revision:base.revision,hash,raw};
+  const button=document.createElement('button');button.type='button';button.id='mfSavePreparedBackup';
+  button.textContent='SALVAR AGORA o backup preparado (TESTES)';
+  button.style.cssText='background:#1764a7;color:white;border-color:#1764a7;margin:8px 0';
+  button.addEventListener('click',mfSavePreparedBackup);
+  document.getElementById('mfCloudOutput').after(button);
+  mfCloudOutput('Backup preparado e validado, mas ainda NÃO baixado. Clique no botão azul SALVAR AGORA que apareceu abaixo deste diagnóstico. Nenhum dado foi enviado.');
+ }catch(e){mfCloudOutput('Backup de envio bloqueado: '+e.message);}
+ finally{mfCloudBusy=false;}
+}
+
+async function mfSyncPush(simulate=false){
+ if(mfCloudBusy){mfCloudOutput('Outra operação está em andamento. Aguarde e tente novamente.');return;}mfCloudBusy=true;
+ mfCloudOutput('Conferindo backup, revisão e integridade antes do envio...');
+ const btn=document.getElementById('mfSyncPush');btn.disabled=true;
+ try{
+  const userId=await mfSyncIdentity(),project=mfCloudConfig().url,base=mfSyncBaseline();
+  if(!base||base.schema!==1||base.userId!==userId||base.project!==project)throw Error('Base ausente ou de outra conta/projeto.');
+  const raw=localStorage.getItem(KEY);if(!raw)throw Error('Dados locais ausentes.');
+  const local=JSON.parse(raw);
+  for(const f of ['accounts','categories','transactions','cards','audit'])if(!Array.isArray(local[f]))throw Error('Dados locais inválidos: '+f);
+  const currentHash=await mfSyncHash(local),remote=await mfSyncRead(),remoteHash=await mfSyncHash(remote.data);
+  if(Number(remote.revision)!==base.revision||remoteHash!==base.hash)throw Error('A nuvem mudou. ENVIO BLOQUEADO para evitar sobrescrita.');
+  if(localStorage.getItem(KEY)!==raw)throw Error('Os dados locais mudaram.');
+  if(currentHash===base.hash){mfCloudOutput('DISPOSITIVO EM DIA — nenhum envio necessário. Revisão '+base.revision);return;}
+  const proof=mfPushBackupProof;
+  if(!proof||proof.project!==project||proof.userId!==userId||
+     proof.revision!==base.revision||proof.hash!==currentHash||proof.raw!==raw)
+   throw Error('Baixe primeiro o backup desta versão exata dos dados. O backup anterior não é válido.');
+
+  if(!confirm('AMBIENTE DE TESTES: confirme que o arquivo BACKUP-ANTES-ENVIO-v070.json foi realmente salvo. Envio manual protegido; confirme o backup antes de continuar. Deseja enviar para a tabela de TESTES?'))throw Error('Envio cancelado.');
+  if(localStorage.getItem(KEY)!==raw)throw Error('Dados locais mudaram antes do envio.');
+  const recheck=await mfSyncRead();
+  if(Number(recheck.revision)!==base.revision||await mfSyncHash(recheck.data)!==base.hash)throw Error('A nuvem mudou antes do envio.');
+  if(simulate&&!confirm('TESTE CONTROLADO: a RPC fará uma gravação real na tabela de testes; sua resposta será descartada para testar a recuperação. Continuar?'))throw Error('Simulação cancelada.');
+  if(localStorage.getItem(KEY)!==raw)throw Error('Dados locais mudaram antes da RPC.');
+  const mf90ManualPending=await mf90TrackManualPush(base,raw,recheck,currentHash,userId,project);
+  let reply;
+  try{reply=await mfCloudRequest('/rest/v1/rpc/save_finance_snapshot_test','POST',{p_expected_revision:base.revision,p_data:local});if(simulate)throw Error('SIMULAÇÃO: retorno da RPC descartado');}
+  catch(e){
+   // Um timeout pode ocorrer DEPOIS de o servidor confirmar a transação.
+   // Nunca repetir a RPC automaticamente; consultar a nuvem apenas para diagnóstico.
+   let status='Não foi possível conferir o estado remoto.';
+   try{
+    const check=await mfSyncRead();
+    const checkHash=await mfSyncHash(check.data);
+    if(Number(check.revision)===base.revision+1&&checkHash===currentHash){
+     if(await mfSyncIdentity()!==userId||mfCloudConfig().url!==project||localStorage.getItem(KEY)!==raw||JSON.stringify(mfSyncBaseline())!==JSON.stringify(base))throw Error('Identidade, base ou dados locais mudaram; recuperação automática bloqueada.');
+     localStorage.setItem(MF_SYNC_BASE_KEY,JSON.stringify({...base,revision:Number(check.revision),hash:currentHash,snapshot:check.data,createdAt:new Date().toISOString()}));
+     if(mf90ManualPending)mf90Clear(mf90ManualPending);
+     mfPushBackupProof=null;
+     mfCloudOutput('ENVIO RECUPERADO POR CONFERÊNCIA REMOTA'+(simulate?' (SIMULAÇÃO CONTROLADA)':'')+'\nRevisão anterior: '+base.revision+'\nRevisão confirmada: '+check.revision+'\nSHA-256 conferido: '+currentHash+'\nNenhuma repetição da RPC. Dados locais preservados.');
+     return;
+    }else if(Number(check.revision)===base.revision&&checkHash===base.hash){
+     status='A nuvem ainda apresenta a revisão anterior '+base.revision+'. Não repita automaticamente; faça uma nova conferência antes de decidir.';
+    }else{
+     status='A nuvem apresenta revisão/conteúdo diferente do esperado. NÃO ENVIE novamente antes de investigar.';
+    }
+   }catch(checkError){status='Falha também na consulta de recuperação: '+checkError.message;}
+   throw Error('RESULTADO INCERTO: '+e.message+'. '+status+' Nenhuma repetição automática foi realizada.');
+  }
+  if(!Number.isSafeInteger(reply)||reply!==base.revision+1)throw Error('Resposta da função CAS inesperada. Não repita o envio antes de conferir a nuvem.');
+  const after=await mfSyncRead();
+  if(Number(after.revision)!==base.revision+1||await mfSyncHash(after.data)!==currentHash)
+   throw Error('ALERTA: revisão ou integridade não conferiu após envio. Não tente novamente. Resposta: '+JSON.stringify(reply));
+  if(localStorage.getItem(KEY)!==raw)throw Error('Envio confirmado, mas dados locais mudaram durante a operação. Refaça a conferência antes de outro envio.');
+  localStorage.setItem(MF_SYNC_BASE_KEY,JSON.stringify({...base,revision:Number(after.revision),hash:currentHash,snapshot:after.data,createdAt:new Date().toISOString()}));
+  if(mf90ManualPending)mf90Clear(mf90ManualPending);
+  mfPushBackupProof=null;
+  mfCloudOutput('ENVIO À TABELA DE TESTES CONFIRMADO\nRevisão anterior: '+base.revision+'\nNova revisão: '+after.revision+'\nSHA-256 conferido: '+currentHash+'\nDados locais: NÃO MODIFICADOS\nSincronização automática: AINDA DESABILITADA');
+ }catch(e){mfCloudOutput('ENVIO NÃO CONCLUÍDO: '+e.message);}
+ finally{mfCloudBusy=false;btn.disabled=!mfCloudToken;}
+}
+
+/* v0.6.2: recebimento em modo de prévia/exportação; nenhuma escrita em KEY ou no Supabase. */
+let mfSyncPullPlan=null,mfSyncPullBackupSaved=false,mfSyncPullExportRequested=false;
+async function mfSyncPullPreview(){
+ if(mfCloudBusy)return;
+ mfCloudBusy=true;mfSyncPullPlan=null;mfSyncPullBackupSaved=false;mfSyncPullExportRequested=false;
+ const apply=document.getElementById('mfSyncPullApply');if(apply)apply.disabled=false;
+ const btn=document.getElementById('mfSyncPullPreview');
+ const exp=document.getElementById('mfSyncPullExport');
+ btn.disabled=true;exp.disabled=false;
+ try{
+  const userId=await mfSyncIdentity(),project=mfCloudConfig().url;
+  const base=mfSyncBaseline();
+  if(!base||base.schema!==1||base.userId!==userId||base.project!==project)
+   throw Error('Base de sincronização ausente ou de outra conta. Nenhuma alteração realizada.');
+  const raw=localStorage.getItem(KEY);
+  if(!raw)throw Error('Dados locais ausentes.');
+  const local=JSON.parse(raw);
+  for(const field of ['accounts','categories','transactions','cards','audit'])
+   if(!Array.isArray(local[field]))throw Error('Dados locais inválidos: '+field);
+  const localHash=await mfSyncHash(local);
+  if(localHash!==base.hash)throw Error('Há alterações locais desde a base. Recebimento bloqueado para não perder dados.');
+  const remote=await mfSyncRead(),remoteHash=await mfSyncHash(remote.data);
+  if(Number(remote.revision)<base.revision)throw Error('Revisão remota anterior à base.');
+  if(Number(remote.revision)===base.revision&&remoteHash!==base.hash)
+   throw Error('Mesmo número de revisão, conteúdo diferente. Bloqueado.');
+  if(localStorage.getItem(KEY)!==raw)throw Error('Dados locais mudaram durante a conferência.');
+  if(Number(remote.revision)===base.revision){
+   mfCloudOutput('LOCAL E NUVEM EM DIA. Revisão '+base.revision+'\nNão há proposta de recebimento para exportar ou aplicar. Botões 4 e 5 não são necessários nesta situação.\nNenhuma gravação realizada.');return;
+  }
+  const remoteCheck=await mfSyncRead();
+  if(Number(remoteCheck.revision)!==Number(remote.revision)||await mfSyncHash(remoteCheck.data)!==remoteHash)
+   throw Error('Nuvem mudou durante a conferência. Refaça a consulta.');
+  if(localStorage.getItem(KEY)!==raw)throw Error('Dados locais mudaram durante a conferência.');
+  mfSyncPullPlan={format:'minhas-financas-proposta-recebimento',schema:1,mode:'PREVIEW_ONLY_NO_WRITES',
+   createdAt:new Date().toISOString(),project,userId,baseRevision:base.revision,
+   remoteRevision:Number(remote.revision),localSha256:localHash,remoteSha256:remoteHash,
+   originalLocal:local,proposedLocal:remote.data};
+  exp.disabled=false;
+  mfCloudOutput('RECEBIMENTO PREPARADO (SOMENTE LEITURA)\nRevisão local de referência: '+base.revision+
+   '\nRevisão da nuvem: '+remote.revision+'\nSHA-256 local: '+localHash+
+   '\nSHA-256 nuvem: '+remoteHash+'\nAlterações locais após base: NÃO'+
+   '\nGravação no dispositivo: NÃO\nGravação na nuvem: NÃO'+
+   '\nPróximo passo: exportar proposta para inspeção. Aplicação automática desabilitada.');
+ }catch(e){mfCloudOutput('RECEBIMENTO BLOQUEADO: '+e.message+'\nNenhum dado alterado.');}
+ finally{mfCloudBusy=false;btn.disabled=!mfCloudToken;}
+}
+function mfSyncPullExport(){
+ const plan=mfSyncPullPlan;
+ if(!plan){mfCloudOutput('BOTÃO 4: nenhuma proposta disponível. Local e nuvem estão em dia ou a prévia de recebimento ainda não foi preparada. Use primeiro o botão 3. Nenhum arquivo gerado e nenhum dado alterado.');return;}
+ const blob=new Blob([JSON.stringify(plan,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='minhas-financas-PROPOSTA-RECEBIMENTO-v062.json';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ // O navegador pode bloquear o download: um clique não comprova arquivo salvo.
+ mfSyncPullExportRequested=true;mfSyncPullBackupSaved=false;document.getElementById('mfSyncPullApply').disabled=false;
+ mfCloudOutput('Download da proposta e backup SOLICITADO, mas ainda não confirmado. Verifique Downloads (Ctrl+J). O botão 5 exigirá confirmação explícita do arquivo. Nenhuma gravação realizada.');
+}
+
+/* v0.6.3: recebimento explícito com validação repetida, cópia de segurança e journal.
+   Não é sincronização automática; não substitui dados sem ação do usuário. */
+async function mfSyncPullApply(){
+ if(mfCloudBusy){mfCloudOutput('Outra operação está em andamento. Aguarde.');return;}
+ if(!mfSyncPullPlan){mfCloudOutput('BOTÃO 5: recebimento não necessário ou não preparado. Não há proposta validada para aplicar. Nenhum dado foi modificado.');return;}
+ if(!mfSyncPullBackupSaved){
+  if(!mfSyncPullPlan||!mfSyncPullExportRequested){mfCloudOutput('BOTÃO 5: exporte primeiro a proposta pelo botão 4. Nenhum dado foi modificado.');return;}
+  const answer=prompt('Antes de substituir os dados locais, confirme que o arquivo minhas-financas-PROPOSTA-RECEBIMENTO-v062.json aparece nos Downloads (Ctrl+J). Digite SALVO para prosseguir; Cancelar mantém os dados intactos.');
+  if(answer!=='SALVO'){mfCloudOutput('BOTÃO 5: recebimento cancelado; backup não confirmado. Nenhum dado foi modificado.');return;}
+  mfSyncPullBackupSaved=true;
+ }
+ mfCloudBusy=true;
+ const button=document.getElementById('mfSyncPullApply');button.disabled=false;
+ try{
+  const plan=mfSyncPullPlan;
+  if(!plan||!mfSyncPullBackupSaved)throw Error('Prepare e baixe a proposta com backup primeiro.');
+  const userId=await mfSyncIdentity(),project=mfCloudConfig().url,base=mfSyncBaseline();
+  if(plan.userId!==userId||plan.project!==project||!base||base.userId!==userId||base.project!==project||base.revision!==plan.baseRevision)
+   throw Error('Identidade, projeto ou base de sincronização alterados.');
+  const before=localStorage.getItem(KEY);
+  if(!before)throw Error('Dados locais ausentes.');
+  const local=JSON.parse(before),localHash=await mfSyncHash(local);
+  if(localHash!==plan.localSha256||localHash!==base.hash)
+   throw Error('Dados locais alterados. Recebimento bloqueado.');
+  const remote=await mfSyncRead(),remoteHash=await mfSyncHash(remote.data);
+  if(Number(remote.revision)!==plan.remoteRevision||remoteHash!==plan.remoteSha256)
+   throw Error('A nuvem mudou desde a prévia. Recebimento bloqueado.');
+  if(await mfSyncHash(plan.proposedLocal)!==remoteHash)
+   throw Error('A proposta não corresponde mais à nuvem.');
+  const proposedRaw=JSON.stringify(plan.proposedLocal);
+  MinhasFinancasStorageSafe.parse(proposedRaw);
+  if(!confirm('ATENÇÃO: substituir os dados locais deste navegador pelos dados da nuvem de TESTES? Confirme somente se o arquivo JSON de backup foi realmente salvo.'))
+   throw Error('Operação cancelada.');
+  if(localStorage.getItem(KEY)!==before||lastPersistedRaw!==before)
+   throw Error('Dados locais mudaram ou estão diferentes da memória do aplicativo.');
+  const finalRemote=await mfSyncRead();
+  if(Number(finalRemote.revision)!==plan.remoteRevision||await mfSyncHash(finalRemote.data)!==remoteHash)
+   throw Error('A nuvem mudou antes da gravação.');
+  if(localStorage.getItem(KEY)!==before)throw Error('Dados locais mudaram antes da gravação.');
+  // O journal de recuperação do módulo existente protege esta escrita.
+  if(before!==proposedRaw)MinhasFinancasStorageSafe.apply(localStorage,KEY,before,proposedRaw);
+  if(localStorage.getItem(KEY)!==proposedRaw)throw Error('Falha ao conferir gravação local.');
+  lastPersistedRaw=proposedRaw;
+  db=JSON.parse(proposedRaw);mfLastCloudInspection=null;
+  localStorage.setItem(MF_SYNC_BASE_KEY,JSON.stringify({schema:1,project,userId,revision:plan.remoteRevision,hash:remoteHash,snapshot:finalRemote.data,createdAt:new Date().toISOString()}));
+  mfSyncPullPlan=null;mfSyncPullBackupSaved=false;mfSyncPullExportRequested=false;
+  render();
+  mfCloudOutput('RECEBIMENTO LOCAL CONFIRMADO\nRevisão: '+plan.remoteRevision+'\nSHA-256: '+remoteHash+'\nNuvem: NÃO MODIFICADA\nSincronização automática: AINDA DESABILITADA');
+ }catch(e){mfCloudOutput('RECEBIMENTO NÃO CONCLUÍDO: '+e.message+'\nVerifique o armazenamento local e o backup antes de tentar novamente.');}
+ finally{mfCloudBusy=false;button.disabled=false;}
+}
+
+/* v0.6.9: inspeção somente leitura; implantação SQL deve ser verificada separadamente. */
+async function mfSyncPreflight(){
+ if(mfCloudBusy)return;mfCloudBusy=true;
+ try{
+  const identity=await mfSyncIdentity();
+  const remote=await mfSyncRead();
+  const localRaw=localStorage.getItem(KEY);
+  if(!localRaw)throw Error('Dados locais ausentes.');
+  const local=JSON.parse(localRaw);
+  const [localHash,remoteHash]=await Promise.all([mfSyncHash(local),mfSyncHash(remote.data)]);
+  const base=mfSyncBaseline();
+  const baseValid=!!(base&&base.userId===identity&&base.project===mfCloudConfig().url&&base.revision===Number(remote.revision)&&base.hash===remoteHash);
+  if(localStorage.getItem(KEY)!==localRaw)throw Error('Dados locais alterados durante a conferência.');
+  mfCloudOutput('DIAGNÓSTICO SOMENTE LEITURA\nUsuário autenticado: SIM\nRevisão remota: '+remote.revision+'\nHash local: '+localHash+'\nHash remoto: '+remoteHash+'\nBase compatível: '+(baseValid?'SIM':'NÃO')+'\nDados idênticos: '+(localHash===remoteHash?'SIM':'NÃO')+'\nRPC de gravação: NÃO TESTADA (não é seguro chamá-la sem gravar)\nDados locais e Supabase: NÃO MODIFICADOS');
+ }catch(e){mfCloudOutput('DIAGNÓSTICO BLOQUEADO: '+e.message+'\nNenhuma gravação realizada.');}
+ finally{mfCloudBusy=false;}
+}
+
+/* v0.6.5 — decisão de sincronização SOMENTE LEITURA. Não altera baseline ou dados. */
+function mfSyncClassify(localHash,remoteHash,baseline,revision,userId,project){
+ if(!baseline||baseline.schema!==1||baseline.userId!==userId||baseline.project!==project)
+  return {status:'SEM_BASE',next:'Conferir e registrar base somente após igualdade integral.'};
+ if(!Number.isSafeInteger(revision)||revision<1||!Number.isSafeInteger(baseline.revision)||baseline.revision<1||
+    !/^[0-9a-f]{64}$/i.test(String(baseline.hash))||
+    !/^[0-9a-f]{64}$/i.test(String(localHash))||!/^[0-9a-f]{64}$/i.test(String(remoteHash)))
+  return {status:'BASE_INVALIDA',next:'Bloquear gravações e reconstruir base com igualdade comprovada.'};
+ const localChanged=localHash!==baseline.hash;
+ const remoteChanged=remoteHash!==baseline.hash||revision!==baseline.revision;
+ if(!localChanged&&!remoteChanged)return {status:'SINCRONIZADO',next:'Nenhuma operação necessária.'};
+ if(localChanged&&!remoteChanged)return {status:'LOCAL_PENDENTE',next:'Envio só com RPC CAS implantada e backup confirmado.'};
+ if(!localChanged&&remoteChanged)return {status:'NUVEM_PENDENTE',next:'Recebimento só com backup e conferência de revisão.'};
+ if(localHash===remoteHash)return {status:'IGUAIS_BASE_DESATUALIZADA',next:'Revalidar e registrar nova base, sem transferir dados.'};
+ return {status:'CONFLITO',next:'Bloquear envio e recebimento. Exige conciliação explícita.'};
+}
+async function mfSyncDecision(){
+ if(mfCloudBusy){mfCloudOutput('Outra operação em andamento. Aguarde.');return;}mfCloudBusy=true;mfCloudOutput('Executando diagnóstico somente leitura...');
+ const btn=document.getElementById('mfSyncDecision');if(btn)btn.disabled=true;
+ try{
+  const userId=await mfSyncIdentity(),project=mfCloudConfig().url;
+  const raw=localStorage.getItem(KEY);if(!raw)throw Error('Dados locais ausentes.');
+  const local=JSON.parse(raw),remote=await mfSyncRead();
+  for(const f of ['accounts','categories','transactions','cards','audit'])
+   if(!Array.isArray(local[f]))throw Error('Estrutura local inválida: '+f);
+  const [lh,rh]=await Promise.all([mfSyncHash(local),mfSyncHash(remote.data)]);
+  if(localStorage.getItem(KEY)!==raw)throw Error('Dados locais alterados durante a análise.');
+  const result=mfSyncClassify(lh,rh,mfSyncBaseline(),Number(remote.revision),userId,project);
+  mfCloudOutput('DIAGNÓSTICO CONSOLIDADO — SOMENTE LEITURA\nSituação: '+result.status+
+   '\nPróxima ação segura: '+result.next+'\nRevisão remota: '+remote.revision+
+   '\nSHA local: '+lh+'\nSHA nuvem: '+rh+
+   '\nNenhuma gravação local ou remota executada.');
+ }catch(e){mfCloudOutput('DIAGNÓSTICO BLOQUEADO: '+e.message+'\nNenhuma gravação realizada.');}
+ finally{mfCloudBusy=false;if(btn)btn.disabled=!mfCloudToken;}
+}
+
+/* v0.6.6: uma conferência consolidada. Não transfere nem grava dados financeiros. */
+async function mfSyncAssistant(){
+ if(mfCloudBusy)return;
+ mfCloudBusy=true;
+ const button=document.getElementById('mfSyncAssistant');
+ if(button)button.disabled=true;
+ try{
+  const userId=await mfSyncIdentity(),project=mfCloudConfig().url;
+  const raw=localStorage.getItem(KEY);
+  if(!raw)throw Error('Dados locais ausentes. Nenhuma alteração executada.');
+  const local=JSON.parse(raw),remote=await mfSyncRead();
+  for(const f of ['accounts','categories','transactions','cards','audit'])
+   if(!Array.isArray(local[f]))throw Error('Estrutura local inválida: '+f);
+  const [lh,rh]=await Promise.all([mfSyncHash(local),mfSyncHash(remote.data)]);
+  if(localStorage.getItem(KEY)!==raw)throw Error('Os dados locais mudaram durante a conferência.');
+  let base=mfSyncBaseline();
+  let result=mfSyncClassify(lh,rh,base,Number(remote.revision),userId,project);
+  let action='Nenhuma operação financeira executada.';
+  // Uma base pode ser registrada automaticamente somente quando os dois snapshots são iguais.
+  // É apenas metadado de sincronização, não substitui nem envia dados financeiros.
+  if(lh===rh && ['SEM_BASE','BASE_INVALIDA','IGUAIS_BASE_DESATUALIZADA'].includes(result.status)){
+   const check=await mfSyncRead();
+   if(Number(check.revision)!==Number(remote.revision)||await mfSyncHash(check.data)!==rh)
+    throw Error('A nuvem mudou. Base não registrada.');
+   if(localStorage.getItem(KEY)!==raw)throw Error('Os dados locais mudaram. Base não registrada.');
+   base={schema:1,project,userId,revision:Number(remote.revision),hash:rh,snapshot:remote.data,createdAt:new Date().toISOString()};
+   localStorage.setItem(MF_SYNC_BASE_KEY,JSON.stringify(base));
+   result=mfSyncClassify(lh,rh,base,Number(remote.revision),userId,project);
+   action='Referência de sincronização registrada (somente metadados locais).';
+  }
+  let next;
+  switch(result.status){
+   case 'SINCRONIZADO':next='Nenhuma ação necessária.';break;
+   case 'LOCAL_PENDENTE':next='Envio protegido exige RPC CAS implantada e backup. NÃO enviado automaticamente.';break;
+   case 'NUVEM_PENDENTE':next='Use Conferir recebimento da nuvem e exporte o backup antes de aplicar.';break;
+   case 'CONFLITO':next='Conflito: nenhuma direção de sincronização autorizada.';break;
+   default:next=result.next;
+  }
+  mfCloudOutput('ASSISTENTE DE SINCRONIZAÇÃO v0.6.6\nSituação: '+result.status+
+   '\nRevisão remota: '+remote.revision+'\nSHA local: '+lh+'\nSHA nuvem: '+rh+
+   '\nAção: '+action+'\nPróximo passo: '+next+
+   '\nDados financeiros locais: NÃO MODIFICADOS\nSupabase: NÃO MODIFICADO'+
+   '\nSincronização automática: AINDA NÃO HABILITADA');
+ }catch(e){mfCloudOutput('ASSISTENTE BLOQUEADO: '+e.message+'\nNenhum dado financeiro alterado.');}
+ finally{mfCloudBusy=false;if(button)button.disabled=false;}
+}
+
+/* v0.6.8 — Monitoramento somente leitura, sem sincronização automática.
+   Não transmite dados locais e nunca grava dados financeiros. */
+let mfAutoTimer=null,mfAutoInFlight=false,mfAutoGeneration=0;
+function mfAutoStatusStop(){
+ mfAutoGeneration++;
+ if(mfAutoTimer!==null){clearInterval(mfAutoTimer);mfAutoTimer=null;}
+ const el=document.getElementById('mfAutoStatus');if(el)el.textContent='Monitor de alterações: desconectado.';
+}
+function mfAutoStatusStart(){
+ mfAutoStatusStop();
+ if(!mfCloudToken)return;
+ const generation=mfAutoGeneration;
+ mfAutoTimer=setInterval(()=>mfAutoStatusCheck(generation),60000);
+ mfAutoStatusCheck(generation);
+}
+async function mfAutoStatusCheck(generation=mfAutoGeneration){
+ if(generation!==mfAutoGeneration||!mfCloudToken||mfAutoInFlight||mfCloudBusy||document.hidden)return;
+ const el=document.getElementById('mfAutoStatus');if(!el)return;
+ mfAutoInFlight=true;
+ try{
+  const raw=localStorage.getItem(KEY);
+  if(!raw)throw Error('Sem dados locais para comparar');
+  const local=JSON.parse(raw),identity=await mfSyncIdentity(),remote=await mfSyncRead();
+  const [localHash,remoteHash]=await Promise.all([mfSyncHash(local),mfSyncHash(remote.data)]);
+  if(generation!==mfAutoGeneration||!mfCloudToken)return;
+  if(localStorage.getItem(KEY)!==raw)throw Error('Dados locais mudaram durante a conferência');
+  const result=mfSyncClassify(localHash,remoteHash,mfSyncBaseline(),Number(remote.revision),identity,mfCloudConfig().url);
+  const labels={SINCRONIZADO:'Em dia',LOCAL_PENDENTE:'Alterações locais aguardam envio',NUVEM_PENDENTE:'Atualização na nuvem aguardando recebimento',IGUAIS_BASE_DESATUALIZADA:'Dados iguais; referência desatualizada',CONFLITO:'Conflito detectado — gravação bloqueada',SEM_BASE:'Referência de sincronização ainda não registrada',BASE_INVALIDA:'Referência inválida — operações bloqueadas'};
+  el.textContent='Monitor (somente leitura): '+(labels[result.status]||result.status)+' · revisão '+remote.revision+' · verificado às '+new Date().toLocaleTimeString('pt-BR')+'. Nenhuma gravação realizada.';
+ }catch(e){if(generation===mfAutoGeneration&&el)el.textContent='Monitor: não foi possível conferir — '+e.message+'. Nenhuma gravação realizada.';}
+ finally{mfAutoInFlight=false;}
+}
+
+/* Motor isolado: somente proposta, sem gravar ou acessar rede. */
+'use strict';
+const fields=['accounts','categories','transactions','cards','audit'];
+function canonical(v){return Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;}
+const equal=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));
+function reconcile(base,local,remote,choices={}){
+ for(const s of [base,local,remote]){if(!s||Object.keys(s).some(k=>!fields.includes(k)))throw Error('Estrutura não suportada');for(const f of fields)if(!Array.isArray(s[f]))throw Error('Coleção inválida: '+f);}
+ const conflicts=[],proposal={};
+ for(const f of fields){
+  const maps=[base,local,remote].map(s=>{const m=new Map();for(const r of s[f]){if(!r||typeof r!=='object'||Array.isArray(r))throw Error('Registro inválido: '+f);const id=typeof r.id==='string'&&r.id?'id:'+r.id:f==='audit'&&!r.id?'legacy:'+JSON.stringify(canonical(r)):null;if(!id||m.has(id))throw Error('ID inválido ou duplicado: '+f);m.set(id,r);}return m;});
+  proposal[f]=[];
+  for(const id of new Set(maps.flatMap(m=>[...m.keys()]))){const [b,l,r]=maps.map(m=>m.get(id));let v;
+   if(equal(l,r))v=l;else if(equal(l,b))v=r;else if(equal(r,b))v=l;else{const key=JSON.stringify([f,id.startsWith('id:')?id.slice(3):id]);const choice=Object.hasOwn(choices,key)?choices[key]:null;conflicts.push({key,collection:f,id,base:b??null,local:l??null,remote:r??null,resolved:choice==='local'||choice==='remote'});if(choice==='local')v=l;else if(choice==='remote')v=r;else continue;}
+   if(v!==undefined)proposal[f].push(JSON.parse(JSON.stringify(v)));
+  }
+ }
+ return {conflicts,proposal:conflicts.some(c=>!c.resolved)?null:proposal};
+}
+if(typeof module!=='undefined')module.exports={reconcile};
+
+
+let mfConflictReport=null;
+async function mfConflictPreview(){
+ if(mfCloudBusy)return;mfCloudBusy=true;mfConflictReport=null;
+ try{
+ const userId=await mfSyncIdentity(),project=mfCloudConfig().url,base=mfSyncBaseline(),raw=localStorage.getItem(KEY);
+ if(!base||base.userId!==userId||base.project!==project||!raw)throw Error('Base ou dados locais indisponíveis.');
+ if(!base.snapshot){const candidate=JSON.parse(raw);const matches=candidate.accounts.filter(a=>a.name==='TESTE CONFLITO B');if(base.revision!==4||matches.length!==1)throw Error('Base comum integral indisponível.');matches[0].name='TESTE SINCRONIZACAO ETAPA 2';if(await mfSyncHash(candidate)!==base.hash)throw Error('Reconstrução da base não comprovada.');base.snapshot=candidate;}
+ if(await mfSyncHash(base.snapshot)!==base.hash)throw Error('Base comum inválida.');
+ const remote=await mfSyncRead(),local=JSON.parse(raw),lh=await mfSyncHash(local),rh=await mfSyncHash(remote.data);
+ if(mfSyncClassify(lh,rh,base,Number(remote.revision),userId,project).status!=='CONFLITO')throw Error('Não há conflito simultâneo para conciliar.');
+ const result=reconcile(base.snapshot,local,remote.data);
+ if(localStorage.getItem(KEY)!==raw)throw Error('Base local mudou durante análise.');
+ mfConflictReport={raw,format:'minhas-financas-analise-conflito-testes',project,userId,base,local,remote,result};
+ mfCloudOutput('ANÁLISE DE CONFLITO — SOMENTE LEITURA\nRevisão comum: '+base.revision+'\nRevisão remota: '+remote.revision+'\nRegistros conflitantes: '+result.conflicts.length+'\n'+result.conflicts.map(c=>c.collection+' / '+c.id).join('\n')+'\nNenhum dado aplicado ou enviado.');
+ }catch(e){mfCloudOutput('CONCILIAÇÃO BLOQUEADA: '+e.message);}finally{mfCloudBusy=false;}
+}
+function mfConflictExport(){
+ if(!mfConflictReport||!mfCloudToken||mfCloudBusy||mfConflictReport.userId!==mfSyncUserId){mfCloudOutput('Execute uma análise autenticada primeiro.');return;}
+ const url=URL.createObjectURL(new Blob([JSON.stringify(mfConflictReport,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='minhas-financas-ANALISE-CONFLITO-TESTES.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+
+async function mfConflictApply(){
+ if(mfCloudBusy)return;mfCloudBusy=true;
+ try{
+ const p=mfConflictReport;if(!p)throw Error('Execute primeiro a análise (botão 6).');
+ const userId=await mfSyncIdentity(),project=mfCloudConfig().url;
+ if(p.userId!==userId||p.project!==project)throw Error('Identidade alterada.');
+ const choices={};for(const c of p.result.conflicts){const answer=prompt('Conflito em '+c.collection+'\nLOCAL: '+JSON.stringify(c.local)+'\nNUVEM: '+JSON.stringify(c.remote)+'\nDigite LOCAL ou NUVEM. Cancelar não altera dados.');if(!['LOCAL','NUVEM'].includes(answer))throw Error('Escolha cancelada.');choices[c.key]=answer==='LOCAL'?'local':'remote';}
+ const result=reconcile(p.base.snapshot,p.local,p.remote.data,choices);if(!result.proposal)throw Error('Conflitos pendentes.');
+ const proposal=result.proposal;const ids=k=>new Set(proposal[k].map(x=>x.id));const accounts=ids('accounts'),cards=ids('cards');for(const t of proposal.transactions){if(!accounts.has(t.accountID)||(t.destinationID&&!accounts.has(t.destinationID))||(t.cardID&&!cards.has(t.cardID)))throw Error('Vínculo de lançamento inválido.');for(const a of t.allocations||[]){const cat=proposal.categories.find(c=>c.kind===t.kind&&c.name===a.category);if(!cat||(a.subcategory&&!cat.subs.some(s=>s.name===a.subcategory)))throw Error('Categoria vinculada inválida.');}}
+ const backup={...p,choices,proposal};const url=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='minhas-financas-BACKUP-CONCILIACAO.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ if(prompt('Confira o backup em Downloads. Digite SALVO para aplicar somente neste dispositivo.')!=='SALVO')throw Error('Backup não confirmado.');
+ const remote=await mfSyncRead(),base=mfSyncBaseline();if(await mfSyncIdentity()!==userId||!base||base.hash!==p.base.hash||base.revision!==p.base.revision||base.userId!==userId||base.project!==project||Number(remote.revision)!==Number(p.remote.revision)||await mfSyncHash(remote.data)!==await mfSyncHash(p.remote.data))throw Error('Referência ou nuvem alterada.');
+ if(localStorage.getItem(KEY)!==p.raw||lastPersistedRaw!==p.raw)throw Error('Dados locais alterados.');
+ const next=JSON.stringify(proposal),oldBase=localStorage.getItem(MF_SYNC_BASE_KEY);const newBase=JSON.stringify({schema:1,userId,project,revision:Number(remote.revision),hash:await mfSyncHash(remote.data),snapshot:remote.data,createdAt:new Date().toISOString()});
+ if(localStorage.getItem(KEY)!==p.raw||localStorage.getItem(MF_SYNC_BASE_KEY)!==oldBase)throw Error('Alteração concorrente.');
+ // Primeiro grava a proposta; se a referência falhar, restaura os dados locais.
+ MinhasFinancasStorageSafe.apply(localStorage,KEY,p.raw,next);
+ try{localStorage.setItem(MF_SYNC_BASE_KEY,newBase);}catch(e){MinhasFinancasStorageSafe.apply(localStorage,KEY,next,p.raw);throw e;}
+ lastPersistedRaw=next;db=JSON.parse(next);mfConflictReport=null;render();mfCloudOutput('CONCILIAÇÃO LOCAL APLICADA. Nuvem não modificada. Execute o diagnóstico antes de qualquer envio.');
+ }catch(e){mfCloudOutput('CONCILIAÇÃO NÃO CONCLUÍDA: '+e.message+'\nConfira o backup e o diagnóstico.');}finally{mfCloudBusy=false;}
+}
+</script><script>
+/* Motor v0.9.0 preservado — v0.9.1 ajusta mensagens e diagnóstico visual. */
+const MF90_PENDING=KEY+'__auto_pending_v090', MF90_LOCK=KEY+'__sync_lock', MF90_PROJECT='https://mjmjzifmenznsfsqljep.supabase.co';
+let mf90Enabled=false,mf90Generation=0,mf90State='DESATIVADA',mf90Detail='Ative somente após conferir a base de testes.',mf90BackupDB=null;
+function mf90Status(state,detail=''){
+ mf90State=state;mf90Detail=detail;
+ const label=mf90Enabled?'Automática ATIVA':'Automática DESATIVADA';
+ const redundant=(mf90Enabled&&state==='ATIVA')||(!mf90Enabled&&state==='DESATIVADA');
+ const statusText=label+(redundant?'':' · '+state)+(detail?' · '+detail:'');
+ const message=mf90Enabled
+  ? 'Sincronização automática ativa nesta sessão. Envios e recebimentos dependem de referência válida, ausência de conflito e backup confirmado. Estado: '+state+'.'+(detail?' '+detail:'')
+  : 'Sincronização automática desativada. Envio e recebimento exigem operações manuais protegidas ou nova ativação explícita.'+(detail?' '+detail:'');
+ window.mf091Ui={message};
+ for(const id of ['mf90Status','mfAutoStatus']){const el=document.getElementById(id);if(el)el.textContent=statusText;}
+ const origin=document.getElementById('mf091OriginSync');if(origin)origin.textContent=message;
+ const b=document.getElementById('mf90Toggle');if(b){b.textContent=mf90Enabled?'Desativar sincronização automática':'Ativar sincronização automática (TESTES)';b.setAttribute('aria-pressed',String(mf90Enabled));}
+}
+function mf90Pending(){const r=localStorage.getItem(MF90_PENDING);if(r===null)return null;const p=JSON.parse(r);if(p.schema!==1||!['push','pull'].includes(p.mode)||!p.id||!p.project||!p.userId||!Number.isSafeInteger(p.oldRevision)||!Number.isSafeInteger(p.targetRevision)||!/^[0-9a-f]{64}$/i.test(p.oldHash)||!/^[0-9a-f]{64}$/i.test(p.targetHash))throw Error('Registro de recuperação inválido');return p;}
+function mf90Write(key,raw){localStorage.setItem(key,raw);if(localStorage.getItem(key)!==raw)throw Error('Armazenamento não confirmou a gravação');}
+function mf90Clear(p){if(JSON.stringify(mf90Pending())!==JSON.stringify(p))throw Error('Registro de recuperação alterado');localStorage.removeItem(MF90_PENDING);}
+function mf90Assert(g,identity,project){if(!mf90Enabled||g!==mf90Generation||!mfCloudToken||mfSyncUserId!==identity||mfCloudSessionConfig?.url!==project)throw Error('Sessão ou autorização alterada');}
+function mf90Stable(raw,baseRaw){if(localStorage.getItem(KEY)!==raw||lastPersistedRaw!==raw||JSON.stringify(db)!==raw||localStorage.getItem(MF_SYNC_BASE_KEY)!==baseRaw||localStorage.getItem(KEY+'__sync_journal')!==null)throw Error('Dados locais ou referência mudaram; nova conferência necessária');}
+function mf90OpenDB(){
+ if(mf90BackupDB)return mf90BackupDB;
+ return new Promise((resolve,reject)=>{const req=indexedDB.open('minhas_financas_TESTES_backups_v090',1);req.onupgradeneeded=()=>req.result.createObjectStore('backups',{keyPath:'id'});req.onerror=()=>reject(req.error||Error('Backup indisponível'));req.onblocked=()=>reject(Error('Banco de backups bloqueado'));req.onsuccess=()=>{mf90BackupDB=req.result;mf90BackupDB.onversionchange=()=>{mf90BackupDB.close();mf90BackupDB=null;};resolve(mf90BackupDB);};});
+}
+async function mf90IDB(mode,action){const b=await mf90OpenDB();return new Promise((resolve,reject)=>{const tx=b.transaction('backups',mode);let req;try{req=action(tx.objectStore('backups'));}catch(e){tx.abort();reject(e);return;}tx.oncomplete=()=>resolve(req.result);tx.onerror=()=>reject(tx.error||Error('Falha no backup'));tx.onabort=()=>reject(tx.error||Error('Backup abortado'));});}
+async function mf90Backup(p,raw,baseRaw,remote){
+ const record={id:p.id,format:'minhas-financas',schema:5,exportedAt:new Date().toISOString(),operation:p,data:MinhasFinancasStorageSafe.parse(raw),baseline:JSON.parse(baseRaw),remote:remote.data,remoteRevision:Number(remote.revision)};
+ await mf90IDB('readwrite',s=>s.add(record));
+ const check=await mf90IDB('readonly',s=>s.get(p.id));
+ if(!check||JSON.stringify(check)!==JSON.stringify(record)||await mf90ValidateBackup(check,p)!==true)throw Error('Backup automático não confirmado');
+ return check;
+}
+async function mf90ValidateBackup(b,p){if(!b||JSON.stringify(b.operation)!==JSON.stringify(p)||b.baseline.hash!==p.oldHash||b.baseline.revision!==p.oldRevision||b.baseline.userId!==p.userId||b.baseline.project!==p.project||await mfSyncHash(b.baseline.snapshot)!==p.oldHash)return false;const lh=await mfSyncHash(b.data),rh=await mfSyncHash(b.remote);return p.mode==='push'?lh===p.targetHash&&rh===p.oldHash&&b.remoteRevision===p.oldRevision:lh===p.oldHash&&rh===p.targetHash&&b.remoteRevision===p.targetRevision;}
+async function mf90Export(){try{const records=await mf90IDB('readonly',s=>s.getAll());const own=records.filter(b=>b.operation.userId===mfSyncUserId&&b.operation.project===mfCloudSessionConfig?.url);if(!own.length)throw Error('Nenhum backup desta sessão autenticada');const last=own.sort((a,b)=>b.exportedAt.localeCompare(a.exportedAt))[0];const url=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='minhas-financas-BACKUP-AUTOMATICO-'+last.exportedAt.slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}catch(e){alert(e.message);}}
+function mf90BaseCommit(p,data,baseRaw){if(localStorage.getItem(MF_SYNC_BASE_KEY)!==baseRaw)throw Error('Referência concorrente');mf90Write(MF_SYNC_BASE_KEY,JSON.stringify({schema:1,project:p.project,userId:p.userId,revision:p.targetRevision,hash:p.targetHash,snapshot:data,createdAt:new Date().toISOString()}));mf90Clear(p);}
+async function mf90Recover(p,remote,rh,raw,baseRaw,g,identity,project){
+ if(p.userId!==identity||p.project!==project)throw Error('Recuperação pertence a outra conta/projeto');
+ const backup=await mf90IDB('readonly',s=>s.get(p.id));if(!await mf90ValidateBackup(backup,p))throw Error('Backup de recuperação não confere');
+ const base=JSON.parse(baseRaw),lh=await mfSyncHash(MinhasFinancasStorageSafe.parse(raw));
+ if(!base||base.userId!==identity||base.project!==project)throw Error('Referência de recuperação ausente');
+ mf90Assert(g,identity,project);mf90Stable(raw,baseRaw);
+ if(await mfSyncHash(base.snapshot)!==base.hash)throw Error('Integridade da referência de recuperação inválida');
+ mf90Assert(g,identity,project);mf90Stable(raw,baseRaw);
+ if(base.revision===p.targetRevision&&base.hash===p.targetHash){mf90Clear(p);mf90Status('RECUPERADO','Referência já confirmada; nenhum envio repetido.');return;}
+ if(base.revision!==p.oldRevision||base.hash!==p.oldHash)throw Error('Referência mudou durante recuperação');
+ if(p.mode==='push'){
+  if(Number(remote.revision)===p.targetRevision&&rh===p.targetHash){mf90BaseCommit(p,remote.data,baseRaw);mf90Status('RECUPERADO','Revisão '+p.targetRevision+' confirmada pela nuvem; RPC não repetida.');return;}
+  mf90Status('ENVIO_INCERTO','Nenhuma repetição automática. '+(Number(remote.revision)===p.oldRevision&&rh===p.oldHash?'Nuvem ainda na revisão anterior; use a revisão explícita da tentativa.':'Nuvem divergente; preserve o backup e investigue.'));return;
+ }
+ if(lh===p.targetHash){mf90BaseCommit(p,backup.remote,baseRaw);mf90Status('RECUPERADO','Recebimento local confirmado pelo backup.');return;}
+ if(lh===p.oldHash){mf90Clear(p);mf90Status('RECUPERADO','Recebimento interrompido antes da escrita; nova conferência no próximo ciclo.');return;}
+ throw Error('Dados locais divergentes durante recuperação de recebimento');
+}
+async function mf90Cycle(g){
+ if(!mf90Enabled||g!==mf90Generation||mfCloudBusy||document.hidden||!mfCloudToken)return;
+ if(navigator.onLine===false){mf90Status('SEM_CONEXÃO','Dados locais preservados; nova consulta ao reconectar.');return;}
+ if(!navigator.locks){mf90Status('BLOQUEADO','Navegador sem Web Locks; utilize operações manuais.');return;}
+ try{await navigator.locks.request(MF90_LOCK,{ifAvailable:true},async lock=>{
+  if(!lock||mfCloudBusy||!mf90Enabled||g!==mf90Generation)return;
+  mfCloudBusy=true;
+  try{
+   if(document.getElementById('modal').classList.contains('show')){mf90Status('PAUSADA','Conclua a edição aberta.');return;}
+   const identity=await mfSyncIdentity(),project=mfCloudConfig().url; if(project!==MF90_PROJECT)throw Error('Projeto não autorizado para sincronização automática');
+   mf90Assert(g,identity,project);
+   const raw=localStorage.getItem(KEY),baseRaw=localStorage.getItem(MF_SYNC_BASE_KEY),local=MinhasFinancasStorageSafe.parse(raw),base=JSON.parse(baseRaw);
+   mf90Stable(raw,baseRaw);
+   const remote=await mfSyncRead(),[lh,rh]=await Promise.all([mfSyncHash(local),mfSyncHash(remote.data)]),rev=Number(remote.revision);
+   mf90Assert(g,identity,project);mf90Stable(raw,baseRaw);
+   const p=mf90Pending();if(p){await mf90Recover(p,remote,rh,raw,baseRaw,g,identity,project);return;}
+   const result=mfSyncClassify(lh,rh,base,rev,identity,project);
+   if(!base||result.status==='SEM_BASE'||result.status==='BASE_INVALIDA'){mf90Status(result.status,'Nenhuma transferência autorizada.');return;}
+   if(await mfSyncHash(base.snapshot)!==base.hash||rev<base.revision||(rev===base.revision&&rh!==base.hash)){mf90Status('BASE_INVALIDA','Referência ou revisão remota inconsistente.');return;}
+   if(!['LOCAL_PENDENTE','NUVEM_PENDENTE'].includes(result.status)){mf90Status(result.status,'Revisão '+rev+' · nenhuma transferência.');return;}
+   const mode=result.status==='LOCAL_PENDENTE'?'push':'pull';
+   const op={schema:1,id:uid(),mode,userId:identity,project,oldRevision:base.revision,oldHash:base.hash,targetRevision:mode==='push'?base.revision+1:rev,targetHash:mode==='push'?lh:rh};
+   if(!Number.isSafeInteger(op.targetRevision))throw Error('Limite de revisão');
+   mf90Status('BACKUP','Preparando cópia local persistente antes da '+(mode==='push'?'gravação remota':'substituição local'));
+   await mf90Backup(op,raw,baseRaw,remote);
+   const check=await mfSyncRead();if(Number(check.revision)!==rev||await mfSyncHash(check.data)!==rh)throw Error('Nuvem mudou durante backup; transferência cancelada');
+   mf90Assert(g,identity,project);mf90Stable(raw,baseRaw);if(document.hidden||document.getElementById('modal').classList.contains('show'))throw Error('Edição ou navegação em andamento');
+   if(mf90Pending())throw Error('Outra recuperação pendente');
+   mf90Write(MF90_PENDING,JSON.stringify(op));
+   if(mode==='push'){
+    mf90Status('ENVIANDO','Revisão esperada '+base.revision);
+    let reply;try{reply=await mfCloudRequest('/rest/v1/rpc/save_finance_snapshot_test','POST',{p_expected_revision:base.revision,p_data:local});}catch(e){/* Resultado incerto: não repetir. */}
+    const after=await mfSyncRead(),ah=await mfSyncHash(after.data);
+    mf90Assert(g,identity,project);
+    if(Number(after.revision)!==op.targetRevision||ah!==op.targetHash){mf90Status('ENVIO_INCERTO','Retorno não comprovado; nenhuma repetição da RPC.');return;}
+    mf90BaseCommit(op,after.data,baseRaw);mf90Status(localStorage.getItem(KEY)!==raw?'LOCAL_PENDENTE':reply===op.targetRevision?'SINCRONIZADO':'RECUPERADO','Envio confirmado na revisão '+op.targetRevision+(localStorage.getItem(KEY)!==raw?' · novas alterações locais aguardam próxima conferência.':''));
+   }else{
+    const next=JSON.stringify(check.data);MinhasFinancasStorageSafe.parse(next);mf90Stable(raw,baseRaw);
+    if(raw!==next)MinhasFinancasStorageSafe.apply(localStorage,KEY,raw,next);
+    lastPersistedRaw=next;db=JSON.parse(next);mfLastCloudInspection=null;
+    mf90BaseCommit(op,check.data,baseRaw);render();mf90Status('SINCRONIZADO','Recebimento confirmado na revisão '+rev+' · backup preservado.');
+   }
+  }catch(e){mf90Status('PAUSADA',e.message+' · nenhuma repetição automática de envio.');}
+  finally{mfCloudBusy=false;}
+ });}catch(e){mf90Status('PAUSADA','Controle de concorrência indisponível: '+e.message);}
+}
+async function mf90Toggle(){
+ if(mf90Enabled){mf90Enabled=false;mf90Generation++;mf90Status('DESATIVADA',mfCloudBusy?'Se houver operação em curso, sua confirmação será verificada no próximo ciclo autorizado.':'Ativação explícita a cada sessão.');return;}
+ if(!mfCloudToken||!mfCloudSessionConfig){mf90Status('SEM_SESSÃO','Entre no Supabase pela tela Backup e Restauração.');return;}
+ if(mfCloudBusy||!navigator.locks||!window.indexedDB){mf90Status('BLOQUEADA','Operação em curso ou armazenamento/lock indisponível.');return;}
+ if(!confirm('Ativar envio e recebimento automáticos SOMENTE na tabela de TESTES? Backups ficam neste navegador; exporte cópias externas regularmente. Feche outras versões do aplicativo.'))return;
+ mfPushBackupProof=null;mfPreparedBackup=null;mfSyncPullPlan=null;mfInitPlan=null;mfCloudMergePlan=null;mfConflictReport=null;
+ mf90Enabled=true;mf90Generation++;mf90Status('ATIVA','Conferindo referência...');await mf90Cycle(mf90Generation);
+}
+async function mf90Release(){
+ if(mf90Enabled||mfCloudBusy||!mfCloudToken||!navigator.locks){alert('Desative a sincronização automática e autentique-se antes de revisar a tentativa.');return;}
+ await navigator.locks.request(MF90_LOCK,{ifAvailable:true},async lock=>{if(!lock||mfCloudBusy)return;mfCloudBusy=true;try{
+  const p=mf90Pending();if(!p||p.mode!=='push')throw Error('Nenhum envio incerto para liberar');
+  const identity=await mfSyncIdentity(),project=mfCloudConfig().url,baseRaw=localStorage.getItem(MF_SYNC_BASE_KEY),base=JSON.parse(baseRaw),r=await mfSyncRead();
+  if(p.userId!==identity||p.project!==project||base?.revision!==p.oldRevision||base?.hash!==p.oldHash||Number(r.revision)!==p.oldRevision||await mfSyncHash(r.data)!==p.oldHash)throw Error('A nuvem ou referência mudou. Não libere a tentativa; use recuperação ou análise de conflito.');
+  if(!await mf90ValidateBackup(await mf90IDB('readonly',s=>s.get(p.id)),p))throw Error('Backup não confere');
+  if(!confirm('A nuvem ainda está na revisão anterior. Autorizar uma NOVA tentativa futura, protegida por CAS? Nenhum envio será feito agora.'))return;
+  const check=await mfSyncRead();if(Number(check.revision)!==p.oldRevision||await mfSyncHash(check.data)!==p.oldHash||localStorage.getItem(MF_SYNC_BASE_KEY)!==baseRaw)throw Error('Referência mudou');
+  mf90Clear(p);mf90Status('DESATIVADA','Tentativa revisada; nova ativação necessária.');
+ }catch(e){alert(e.message);}finally{mfCloudBusy=false;}});
+}
+async function mf90TrackManualPush(base,raw,remote,hash,userId,project){
+ if(!window.indexedDB)return null; // legacy manual flow retains its explicit external backup
+ const baseRaw=localStorage.getItem(MF_SYNC_BASE_KEY);
+ if(!baseRaw||JSON.stringify(JSON.parse(baseRaw))!==JSON.stringify(base)||mf90Pending())throw Error('Referência ou recuperação pendente');
+ mf90Stable(raw,baseRaw);
+ const p={schema:1,id:uid(),mode:'push',userId,project,oldRevision:base.revision,oldHash:base.hash,targetRevision:base.revision+1,targetHash:hash};
+ await mf90Backup(p,raw,baseRaw,remote);
+ const check=await mfSyncRead();if(Number(check.revision)!==base.revision||await mfSyncHash(check.data)!==base.hash)throw Error('Nuvem alterada durante backup automático do envio manual');
+ mf90Stable(raw,baseRaw);if(mf90Pending())throw Error('Recuperação concorrente');mf90Write(MF90_PENDING,JSON.stringify(p));return p;
+}
+// Preserva as rotinas manuais, mas evita concorrência com o motor automático.
+function mf90GuardManual(fn){return async function(...args){try{if(mf90Enabled||mf90Pending()){mfCloudOutput('Desative a sincronização automática e conclua a recuperação pendente antes de alterar a base manualmente.');return;}if(!navigator.locks)return await fn(...args);return await navigator.locks.request(MF90_LOCK,{ifAvailable:true},async lock=>{if(!lock||mf90Enabled||mf90Pending()){mfCloudOutput('Operação concorrente ou recuperação pendente.');return;}return await fn(...args);});}catch(e){mfCloudOutput('Operação bloqueada: '+e.message);}};}
+mfSyncPush=mf90GuardManual(mfSyncPush);mfSyncPullApply=mf90GuardManual(mfSyncPullApply);mfSyncAnchor=mf90GuardManual(mfSyncAnchor);mfSyncAssistant=mf90GuardManual(mfSyncAssistant);mfSyncInitializeFromCloud=mf90GuardManual(mfSyncInitializeFromCloud);mfConflictApply=mf90GuardManual(mfConflictApply);mfCloudApplyMerge=mf90GuardManual(mfCloudApplyMerge);
+const mf90OldLogout=mfCloudLogout;mfCloudLogout=function(){if(mfCloudBusy)return mf90OldLogout();mf90Enabled=false;mf90Generation++;mf90OldLogout();mf90Status('SEM_SESSÃO','Sessão encerrada; sincronização desativada.');};
+const mf90OldMonitor=mfAutoStatusCheck;mfAutoStatusCheck=async function(generation=mfAutoGeneration){if(generation!==mfAutoGeneration)return;if(mf90Enabled)return mf90Cycle(mf90Generation);return mf90OldMonitor(generation);};
+const mf90OldLogin=mfCloudLogin;mfCloudLogin=async function(){await mf90OldLogin();if(mfCloudToken&&!mf90Enabled)mf90Status('DESATIVADA','Sessão autenticada; confira a referência antes de ativar.');};
+window.addEventListener('online',()=>{if(mf90Enabled)mf90Cycle(mf90Generation);});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mf90Enabled)mf90Cycle(mf90Generation);});
+window.addEventListener('storage',e=>{if(mf90Enabled&&[KEY,MF_SYNC_BASE_KEY,MF90_PENDING].includes(e.key)){mf90Enabled=false;mf90Generation++;mf90Status('PAUSADA','Outra aba alterou a base; recarregue e confira antes de reativar.');}});
+mf90Status('DESATIVADA','Ativação explícita a cada sessão.');
+(function(){const el=document.getElementById('mf091Capabilities');if(!el)return;
+ const missing=[];if(!window.isSecureContext)missing.push('contexto seguro (HTTPS)');if(!window.crypto?.subtle)missing.push('SHA-256');if(!navigator.locks)missing.push('Web Locks');if(!window.indexedDB)missing.push('IndexedDB');
+ el.textContent=missing.length?'Recursos não detectados: '+missing.join(', ')+'. Use ambiente compatível antes de ativar a sincronização.':'Recursos detectados: contexto seguro, SHA-256, Web Locks e IndexedDB. A detecção não substitui os testes de funcionamento.';
+})();
+
+</script></body></html>
